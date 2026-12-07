@@ -243,7 +243,7 @@
       state.resizerReady = true;
     }
     els.problemKicker.textContent = `PROBLEM ${String(problem.number).padStart(2, '0')}`;
-    els.problemTitle.textContent = problem.title;
+    els.problemTitle.innerHTML = `${escapeHtml(problem.title)}${problem.titleCn ? `<span class="title-cn">${escapeHtml(problem.titleCn)}</span>` : ''}`;
     renderProblemMeta(problem);
     renderStatement(problem);
 

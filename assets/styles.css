@@ -366,6 +366,14 @@ kbd {
   font-size: 14px;
 }
 
+.empty-card p.empty-en {
+  color: var(--accent-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
 .empty-card b { color: var(--accent); }
 
 .empty-stats {
@@ -423,6 +431,15 @@ kbd {
   margin: 3px 0 6px;
   font-size: 22px;
   letter-spacing: -0.02em;
+}
+
+.problem-heading h2 .title-cn {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .problem-meta {
@@ -1030,7 +1047,22 @@ body.resizing-console {
 .review-hero h1 {
   font-size: 34px;
   letter-spacing: -0.03em;
-  margin: 8px 0 10px;
+  margin: 8px 0 6px;
+}
+
+.review-title-cn {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.review-title-en {
+  color: var(--muted-2) !important;
+  font-family: var(--mono);
+  font-size: 11px !important;
+  margin-top: 8px !important;
 }
 
 .review-hero p { color: var(--muted); line-height: 1.8; margin: 0; }
@@ -1065,6 +1097,13 @@ body.resizing-console {
 .review-section h2 {
   margin: 0 0 14px;
   font-size: 21px;
+}
+
+.review-section h2 .h2-cn {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 8px;
 }
 
 .qa {

@@ -41,7 +41,7 @@ html = f"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSE120 OOP · Standard Code Reference</title>
+  <title>Standard Code Reference · 标准代码参考</title>
   <link rel="stylesheet" href="../../assets/styles.css">
 </head>
 <body class="review-page">
@@ -67,7 +67,9 @@ html = f"""<!DOCTYPE html>
     <section class="review-hero">
       <div class="eyebrow">STANDARD CODE REFERENCE</div>
       <h1>标准代码参考</h1>
+      <div class="review-title-cn">Standard Code Reference</div>
       <p>以下代码覆盖 Part 2 的四道编程题和六道额外练习，均带中文注释。建议先自己写，再对照参考；考试时注意类定义末尾的分号、private 访问、虚析构和对象所有权。</p>
+      <p class="review-title-en">参考代码 + 中文注释 · Reference solutions with Chinese comments</p>
       <div class="review-toc">{''.join(toc)}</div>
     </section>
     {''.join(sections)}

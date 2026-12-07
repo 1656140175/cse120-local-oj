@@ -43,7 +43,8 @@
       "descriptionEn": "\n<p>Write a C++ program to implement inheritance and polymorphism using the following classes: <code>Vehicle</code>, <code>Car</code>, and <code>Motorbike</code>.</p>\n<ul>\n<li>Implement a base class <b>Vehicle</b> with the following: <code>int registration number</code>, a data member <code>model</code> of type <code>string</code>, and <code>double price</code>. Implement a constructor to initialize the data members, a destructor, and a virtual member function <code>print()</code>.</li>\n<li>Implement derived class <b>Car</b> that inherits class Vehicle. The additional data member is <code>color</code> of type <code>string</code>. For class Car include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>Implement derived class <b>Motorbike</b> that inherits class Vehicle. The additional data member is <code>engineCapacity</code> of type <code>int</code>. For class Motorbike include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>In <code>main()</code>: create two objects of class Car and one object of class Motorbike. Call the <code>print()</code> function. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Car(1001, \"Toyota Camry\", 210000, \"White\"), Car(1002, \"BMW X5\", 680000, \"Black\"), Motorbike(2001, \"Honda CBR\", 78000, 600).</p>\n<p><b>Checking mode:</b> the exact labels are flexible; all vehicle values below must be printed.",
       "inputEn": "No input. The fixed data is created in <code>main()</code>.",
       "outputEn": "Print the information of the three vehicles, separated by a line of 28 hyphens.",
-      "score": 100
+      "score": 100,
+      "titleCn": "车辆 / 轿车 / 摩托车"
     },
     {
       "id": "airline",
@@ -85,7 +86,8 @@
       "descriptionEn": "\n<p>Write a C++ program to implement an airline ticket reservation system using the following classes: class <b>Passenger</b> and class <b>Flight</b>.</p>\n<ul>\n<li>Class <b>Passenger</b> has a passport number and name. Implement a constructor, setters and getter methods for accessing passenger information, and a destructor.</li>\n<li>Class <b>Flight</b> has a flight number, destination, and ticket price. Implement a method for purchasing a ticket for a passenger. Implement a constructor, a destructor, and a method for displaying flight information and all registered passengers.</li>\n<li>In <code>main()</code>: create a few objects of class Passenger and one object of class Flight. Add several passengers to the flight. Call the <code>print()</code> function to show passengers on a flight and information about the flight. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Alice (E12345678), Bob (E87654321), Carol (E13572468); flight CA1234 to Beijing, ticket price 1250 RMB.</p>\n<p><b>Checking mode:</b> the exact labels are flexible; all passenger and flight values below must be printed.",
       "inputEn": "No input. The fixed data is created in <code>main()</code>.",
       "outputEn": "Print the ticket purchases, then the flight information and all registered passengers.",
-      "score": 100
+      "score": 100,
+      "titleCn": "航空订票系统"
     },
     {
       "id": "hotel",
@@ -115,7 +117,8 @@
       "descriptionEn": "\n<p>Write a C++ program for managing hotel reservations using the following classes: class <b>Room</b> and class <b>Reservation</b>.</p>\n<ul>\n<li>Class <b>Room</b> has a room number and a price per night, which are specified when the room is created and can be retrieved. It is possible to change the price per night. A room is displayed in the following format: <code>Room 808 - 888 RMB</code>. Implement a constructor, setters and getter methods for accessing room information, and a destructor.</li>\n<li>Class <b>Reservation</b> refers to an existing Room object and contains the number of nights, which is specified when the reservation is created. It is possible to change the number of nights. A reservation provides functionality for calculating the total accommodation cost (as the product of the number of nights and the current room price) and displaying reservation information (in the format <code>room_ number_of_nights - total_price RMB</code>). A reservation does not create a room; instead, it uses an already existing room object and is not responsible for destroying it.</li>\n<li>In <code>main()</code>: create a few objects of class Room and one object of class Reservation. Then, the total accommodation cost is displayed. Next, change the room's price per night and the reservation's number of nights, and call the <code>print()</code> function to show the reservation. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Room(808, 888), Room(1206, 1288), Room(502, 588); reservation for room 808 for 3 nights; then change the price to 999 and the number of nights to 5.</p>\n",
       "inputEn": "No input. The fixed data is created in <code>main()</code>.",
       "outputEn": "Print the three rooms, the initial total, and the updated reservation information.",
-      "score": 100
+      "score": 100,
+      "titleCn": "酒店预订系统"
     },
     {
       "id": "library",
@@ -163,7 +166,8 @@
       "descriptionEn": "\n<p>Write a C++ program for managing a library using the following classes: class <b>Book</b> and class <b>Library</b>.</p>\n<ul>\n<li>Class <b>Book</b> has an ID, a title, the year of publication, and the number of available copies, which are specified when the book is created and can be retrieved. It is possible to change the number of available copies, provided that this number cannot be negative. A book is displayed in the following format: <code>Name_of_the_book: year_of_publication (available: 5)</code>.</li>\n<li>Class <b>Library</b> has a name, address, contact number, and a collection of books. Implement a constructor to initialize its data members, a destructor, a <code>print()</code> function, and methods for adding and removing books from the library.</li>\n<li>In <code>main()</code>: create a few objects of class Book and one object of class Library. Add books to the library. Ask the user which books should be deleted from the library. Delete books and update the selection of books in the library, call the <code>print()</code> function to show the current available books in the library. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> four books with IDs 1-4. The program reads book IDs to remove; input 0 ends the input.</p>\n",
       "inputEn": "Several book IDs, one per line. Enter 0 to finish. Sample input: 2, 4, 0.",
       "outputEn": "Print the collection before removal, then the collection after removal.",
-      "score": 100
+      "score": 100,
+      "titleCn": "图书馆管理系统"
     },
     {
       "id": "clock",
@@ -205,7 +209,8 @@
       "descriptionEn": "\n<p>Implement a class <code>Clock</code> with private data members <code>hour</code>, <code>minute</code>, and <code>second</code>, plus a constructor, getters, and <code>print()</code>. Read three integers <code>h m s</code> from standard input; print <code>HH:MM:SS</code>, then print <code>h:m:s</code>.</p>\n",
       "inputEn": "One line with three integers: h m s.",
       "outputEn": "First line HH:MM:SS with leading zeros; second line h:m:s.",
-      "score": 100
+      "score": 100,
+      "titleCn": "时钟类"
     },
     {
       "id": "point",
@@ -245,7 +250,8 @@
       "descriptionEn": "\n<p>Implement class <code>Point</code> and overload the binary operator <code>+</code>. Read <code>x1 y1 x2 y2</code> from standard input and print the sum as <code>(x, y)</code>.</p>\n",
       "inputEn": "One line with four integers: x1 y1 x2 y2.",
       "outputEn": "The sum point in the form (x, y).",
-      "score": 100
+      "score": 100,
+      "titleCn": "点类与运算符重载"
     },
     {
       "id": "login",
@@ -286,7 +292,8 @@
       "descriptionEn": "\n<p>Implement class <code>Login</code> (constructor, destructor, getters/setters). Read <code>username password newPassword</code> from standard input; print the original username and password, then change the password and print again.</p>\n",
       "inputEn": "One line: username password newPassword.",
       "outputEn": "Two lines: username password before and after the change.",
-      "score": 100
+      "score": 100,
+      "titleCn": "登录类"
     },
     {
       "id": "fruit",
@@ -327,7 +334,8 @@
       "descriptionEn": "\n<p>Implement <code>Fruit</code>, <code>Lemon</code>, and <code>Apple</code>, and overload <code>+</code> for Lemon. Read <code>name price weight1 weight2</code> from standard input; create two Lemons and one fixed Apple, then print them and the sum of the two Lemons.</p>\n",
       "inputEn": "One line: name price weight1 weight2.",
       "outputEn": "The two lemons, the apple, and the combined lemon.",
-      "score": 100
+      "score": 100,
+      "titleCn": "水果继承与运算符重载"
     },
     {
       "id": "dynamic",
@@ -368,7 +376,8 @@
       "descriptionEn": "\n<p>Read one integer from standard input, use <code>new</code> to dynamically allocate an <code>int</code> holding it, print the value, and release the memory with <code>delete</code>.</p>\n",
       "inputEn": "One integer.",
       "outputEn": "The integer.",
-      "score": 100
+      "score": 100,
+      "titleCn": "new / delete 整数"
     },
     {
       "id": "student",
@@ -409,7 +418,8 @@
       "descriptionEn": "\n<p>Fix the encapsulation error in <code>Student</code>: keep ID private and provide public setID/getID. Read one ID from standard input, set it, and print it.</p>\n",
       "inputEn": "One integer ID.",
       "outputEn": "The ID.",
-      "score": 100
+      "score": 100,
+      "titleCn": "学生类封装"
     }
   ]
 }

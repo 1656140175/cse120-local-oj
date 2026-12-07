@@ -1,5 +1,7 @@
 # CSE120 本地 OOP 训练场（可复用版）
 
+**Programming Principles II — OOP · 编程原则 II — 面向对象编程**
+
 ![preview](docs/preview.png)
 
 这是一个本地运行的“洛谷风格” C/C++ 在线评测网站，支持：
