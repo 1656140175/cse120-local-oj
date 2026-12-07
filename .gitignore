@@ -1,0 +1,20 @@
+# Build outputs
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.log
+
+# Local judge runtime
+.runs/
+node_modules/
+
+# Course PDFs are not redistributed
+*.pdf
+
+# Editor / OS
+.vs/
+__pycache__/
+.DS_Store
+Thumbs.db
