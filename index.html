@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE120 OJ · 本地期末训练场</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C++</div>
+      <div>
+        <div class="brand-title">CSE120 // LOCAL OJ</div>
+        <div class="brand-sub">OOP 期末复习 · 本地评测</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a class="active" href="index.html">题库</a>
+      <a id="navQuiz" href="#">理论测验</a>
+      <a id="navCalc" href="#">计算题</a>
+      <a id="navReview" href="#">复习资料</a>
+      <a id="navReference" href="#">标准代码</a>
+      <a id="navPdf" href="#" target="_blank" rel="noopener">原版 PDF</a>
+    </nav>
+    <div class="top-status">
+      <span id="compilerDot" class="dot dot-wait"></span>
+      <span id="compilerText">检测编译器中…</span>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div>
+          <div class="eyebrow">PROBLEM SET</div>
+          <h1>期末题库</h1>
+        </div>
+        <span id="solvedCount" class="solved-pill">0 / 0</span>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="简单">简单</button>
+        <button class="filter" data-filter="中等">中等</button>
+        <button class="filter" data-filter="较难">较难</button>
+      </div>
+
+      <div id="problemList" class="problem-list">
+        <div class="loading-row">加载题库中…</div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="tip">
+          <b>快捷键</b><br>
+          <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 运行样例<br>
+          <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> 提交评测
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section id="emptyState" class="empty-state">
+        <div class="empty-glow"></div>
+        <div class="empty-card">
+          <div class="eyebrow">READY TO COMPILE</div>
+          <h2>选择左侧题目开始训练</h2>
+          <p>这里是本地版 OOP 在线评测：写 C++ 代码，编译、运行、提交，马上得到 <b>AC / WA / CE / TLE / RE</b> 结果。</p>
+          <div class="empty-stats">
+            <div><b>10</b><span>编程题</span></div>
+            <div><b>25</b><span>理论题</span></div>
+            <div><b>本地</b><span>无需联网</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="problemView" class="problem-view hidden">
+        <div class="problem-top">
+          <div class="problem-heading">
+            <div class="problem-kicker" id="problemKicker">PROBLEM 1</div>
+            <h2 id="problemTitle">题目</h2>
+            <div class="problem-meta" id="problemMeta"></div>
+          </div>
+          <div class="problem-actions">
+            <button id="btnReset" class="btn btn-ghost" title="恢复初始模板">重置</button>
+            <button id="btnReference" class="btn btn-ghost" title="查看参考答案">参考答案</button>
+            <button id="btnRun" class="btn btn-run">运行样例</button>
+            <button id="btnSubmit" class="btn btn-submit">提交评测</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <section class="statement-pane">
+            <div class="tabs statement-tabs">
+              <button class="tab active" data-stab="descEn">English</button>
+              <button class="tab" data-stab="desc">中文</button>
+              <button class="tab" data-stab="io">输入 / 输出</button>
+              <button class="tab" data-stab="samples">样例</button>
+            </div>
+            <div class="statement-scroll">
+              <article id="statementDescEn" class="statement"></article>
+              <article id="statementDesc" class="statement hidden"></article>
+              <article id="statementIO" class="statement hidden"></article>
+              <article id="statementSamples" class="statement hidden"></article>
+            </div>
+          </section>
+
+          <section class="code-pane">
+            <div class="editor-head">
+              <div class="editor-title">
+                <select id="languageSelect" class="language-select" title="选择编译器语言">
+                  <option value="cpp">C++17</option>
+                  <option value="c">C11</option>
+                </select>
+                <span id="editorFileName">main.cpp</span>
+              </div>
+              <div class="editor-tools">
+                <span id="saveState" class="save-state">已保存</span>
+                <button id="btnSave" class="mini-btn">保存</button>
+              </div>
+            </div>
+
+            <div class="editor-wrap">
+              <pre id="lineNumbers" class="line-numbers" aria-hidden="true">1</pre>
+              <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            </div>
+
+            <div class="console-head">
+              <div class="tabs">
+                <button class="tab active" data-ctab="result">评测结果</button>
+                <button class="tab" data-ctab="compile">编译器输出</button>
+                <button class="tab" data-ctab="stdin">自测输入</button>
+              </div>
+              <span id="runStats" class="run-stats"></span>
+            </div>
+
+            <div id="consoleBody" class="console-body">
+              <div class="console-placeholder">
+                点击「运行样例」或「提交评测」查看结果。
+              </div>
+            </div>
+
+            <div id="stdinPanel" class="stdin-panel hidden">
+              <label for="stdinInput">运行样例时传给程序的标准输入</label>
+              <textarea id="stdinInput" spellcheck="false" placeholder="每行一个输入，例如：2&#10;4&#10;0"></textarea>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">REFERENCE</div>
+          <h3 id="modalTitle">参考答案</h3>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      </div>
+      <pre id="modalBody" class="modal-body"></pre>
+      <div class="modal-foot">
+        <button id="btnLoadReference" class="btn btn-run">载入到编辑器</button>
+        <button class="btn btn-ghost" data-close="1">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

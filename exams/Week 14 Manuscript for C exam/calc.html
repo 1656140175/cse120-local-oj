@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE120 OOP · Calculation Practice</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="review-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C++</div>
+      <div>
+        <div class="brand-title">CSE120 // CALC</div>
+        <div class="brand-sub">Output &amp; calculation practice</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../../index.html">题库</a>
+      <a href="quiz.html">理论测验</a>
+      <a href="calc.html" class="active">计算题</a>
+      <a href="review.html">复习资料</a>
+      <a href="reference.html">标准代码</a>
+      <a href="Week%2014%20Manuscript%20for%20C%20%20%20exam.pdf" target="_blank" rel="noopener">原版 PDF</a>
+    </nav>
+    <div class="top-status"><span class="dot dot-ok"></span><span>Short answer</span></div>
+  </header>
+
+  <main class="review-shell">
+    <section class="review-hero">
+      <div class="eyebrow">CALCULATION PRACTICE · 12 QUESTIONS</div>
+      <h1>Output &amp; Calculation Questions</h1>
+      <p>Read each C++ snippet and write the exact output or answer. Spaces in your answer are ignored; letters are case-insensitive. These are the kinds of quick calculations that appear before the coding part of the exam.</p>
+    </section>
+
+    <div id="calcList"></div>
+
+    <div class="quiz-result">
+      <div>
+        <div class="eyebrow">SCORE</div>
+        <div class="quiz-score" id="calcScore">0 / 12</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-run" id="calcGrade">提交并查看解析</button>
+        <button class="btn btn-ghost" id="calcRetry">重新作答</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        q: "What is the output?",
+        code: "int a = 3, b = 4;\ncout << a + b * 2;",
+        answer: "11",
+        explain: "乘法优先：3 + (4 * 2) = 11。"
+      },
+      {
+        q: "What is the output?",
+        code: "int x = 5;\nint* p = &x;\n*p = 10;\ncout << x;",
+        answer: "10",
+        explain: "p 指向 x，*p = 10 修改的是 x 本身，所以输出 10。"
+      },
+      {
+        q: "What is the output?",
+        code: "int a[] = {10, 20, 30, 40};\nint* p = a + 2;\ncout << *(p + 1);",
+        answer: "40",
+        explain: "a+2 指向 30，p+1 指向 40，解引用输出 40。"
+      },
+      {
+        q: "Point has Point operator+(const Point&) const. What is the output?",
+        code: "Point a(1, 2);\nPoint b(3, 4);\nPoint c = a + b;\nc.print();  // prints (x, y)",
+        answer: "(4, 6)",
+        explain: "坐标分别相加：x=1+3=4，y=2+4=6，输出 (4, 6)。空格会被忽略。"
+      },
+      {
+        q: "What is the output?",
+        code: "int* p = new int(100);\ncout << *p;\ndelete p;",
+        answer: "100",
+        explain: "new int(100) 分配并初始化为 100，*p 输出 100，delete 释放。"
+      },
+      {
+        q: "What is the output?",
+        code: "int s = 0;\nfor (int i = 1; i <= 10; i++)\n    s += i;\ncout << s;",
+        answer: "55",
+        explain: "1+2+...+10 = 55。"
+      },
+      {
+        q: "What is the output?",
+        code: "int f(int n) {\n    return n <= 1 ? 1 : n * f(n - 1);\n}\ncout << f(5);",
+        answer: "120",
+        explain: "递归计算 5! = 5×4×3×2×1 = 120。"
+      },
+      {
+        q: "What is the output?",
+        code: "cout << 7 / 2;",
+        answer: "3",
+        explain: "两个操作数都是 int，整数除法会截断小数，7/2 = 3。"
+      },
+      {
+        q: "class Car : Vehicle { }; — what is the default inheritance type?",
+        code: "class Vehicle { };\nclass Car : Vehicle { };",
+        answer: "private",
+        explain: "class 的默认继承是 private；如果是 struct 默认才是 public。"
+      },
+      {
+        q: "How many data members does this class have?",
+        code: "class Clock {\nprivate:\n    int hour;\n    int minute;\n    int second;\npublic:\n    Clock(int h, int m, int s);\n    int getHour();\n    void print();\n};",
+        answer: "3",
+        explain: "数据成员是 hour、minute、second，共 3 个；getHour/print 是成员函数。"
+      },
+      {
+        q: "What is the output?",
+        code: "class A {\npublic:\n    A() { cout << \"A\"; }\n    ~A() { cout << \"B\"; }\n};\nint main() {\n    A a;\n}",
+        answer: "AB",
+        explain: "创建对象时调用构造函数输出 A；main 结束时析构函数输出 B，所以是 AB。"
+      },
+      {
+        q: "What is the output?",
+        code: "int x = 1;\nx += 2;\ncout << x;",
+        answer: "3",
+        explain: "x 从 1 加 2 变成 3，输出 3。"
+      }
+    ];
+
+    const state = { answers: new Array(QUESTIONS.length).fill(''), graded: false };
+    const list = document.getElementById('calcList');
+    const scoreEl = document.getElementById('calcScore');
+
+    function normalize(value) {
+      return String(value).toLowerCase().replace(/\s+/g, '').replace(/，/g, ',').replace(/（/g, '(').replace(/）/g, ')');
+    }
+
+    function render() {
+      list.innerHTML = QUESTIONS.map((item, i) => {
+        const cls = state.graded
+          ? (normalize(state.answers[i]) === normalize(item.answer) ? 'correct' : 'wrong')
+          : '';
+        return `
+          <section class="quiz-card">
+            <div class="quiz-q">${i + 1}. ${item.q}</div>
+            <pre>${item.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input class="calc-input ${cls}" data-i="${i}" value="${state.answers[i].replace(/"/g, '&quot;')}" placeholder="输入答案" ${state.graded ? 'disabled' : ''}>
+              ${state.graded ? `<span class="verdict ${cls === 'correct' ? 'verdict-AC' : 'verdict-WA'}">${cls === 'correct' ? '正确' : '错误'}</span><span class="muted">参考答案：${item.answer}</span>` : ''}
+            </div>
+            ${state.graded ? `<div class="quiz-explain"><b>解析：</b>${item.explain}</div>` : ''}
+          </section>`;
+      }).join('');
+
+      list.querySelectorAll('.calc-input').forEach((input) => {
+        input.addEventListener('input', () => {
+          state.answers[Number(input.dataset.i)] = input.value;
+        });
+      });
+    }
+
+    function grade() {
+      state.graded = true;
+      const score = state.answers.reduce((sum, ans, i) => sum + (normalize(ans) === normalize(QUESTIONS[i].answer) ? 1 : 0), 0);
+      scoreEl.textContent = `${score} / ${QUESTIONS.length}`;
+      render();
+      scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('calcGrade').addEventListener('click', grade);
+    document.getElementById('calcRetry').addEventListener('click', () => {
+      state.answers.fill('');
+      state.graded = false;
+      scoreEl.textContent = `0 / ${QUESTIONS.length}`;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    render();
+  </script>
+  <style>
+    .calc-input {
+      flex: 1;
+      min-width: 180px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      padding: 9px 11px;
+      font-family: var(--mono);
+      outline: none;
+    }
+    .calc-input:focus { border-color: var(--accent-2); }
+    .calc-input.correct { border-color: rgba(57, 217, 138, 0.55); }
+    .calc-input.wrong { border-color: rgba(255, 92, 114, 0.55); }
+  </style>
+</body>
+</html>

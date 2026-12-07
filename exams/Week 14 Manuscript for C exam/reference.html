@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE120 OOP · Standard Code Reference</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="review-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C++</div>
+      <div>
+        <div class="brand-title">CSE120 // CODE</div>
+        <div class="brand-sub">Standard reference · 中文注释</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../../index.html">题库</a>
+      <a href="quiz.html">理论测验</a>
+      <a href="calc.html">计算题</a>
+      <a href="review.html">复习资料</a>
+      <a class="active" href="reference.html">标准代码</a>
+    </nav>
+    <div class="top-status"><span class="dot dot-ok"></span><span>Reference solutions</span></div>
+  </header>
+
+  <main class="review-shell">
+    <section class="review-hero">
+      <div class="eyebrow">STANDARD CODE REFERENCE</div>
+      <h1>标准代码参考</h1>
+      <p>以下代码覆盖 Part 2 的四道编程题和六道额外练习，均带中文注释。建议先自己写，再对照参考；考试时注意类定义末尾的分号、private 访问、虚析构和对象所有权。</p>
+      <div class="review-toc"><a href="#code-1">01 · Task 1 · Vehicle / Car / Motorbike</a><a href="#code-2">02 · Task 2 · Passenger / Flight</a><a href="#code-3">03 · Task 3 · Room / Reservation</a><a href="#code-4">04 · Task 4 · Book / Library</a><a href="#code-5">05 · Extra · Clock</a><a href="#code-6">06 · Extra · Point operator+</a><a href="#code-7">07 · Extra · Login</a><a href="#code-8">08 · Extra · Fruit / Lemon / Apple</a><a href="#code-9">09 · Extra · new / delete</a><a href="#code-10">10 · Extra · Student encapsulation</a></div>
+    </section>
+    
+<section class="review-section" id="code-1">
+  <h2>01 · Task 1 · Vehicle / Car / Motorbike</h2>
+  <p style="color:var(--muted);margin-top:-6px;">继承、多态、virtual、override、虚析构、new/delete</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>task1_vehicle.cpp · 点击折叠/展开</span></summary>
+    <pre>// 第一题：Vehicle、Car、Motorbike 的继承与多态
+// 考点：基类/派生类、构造函数初始化列表、virtual 函数、override、虚析构、new/delete
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Vehicle {
+protected:
+    // registration number 使用 int；model 使用 string；price 使用 double
+    int registrationNumber;
+    string model;
+    double price;
+
+public:
+    Vehicle(int reg, const string&amp; m, double p)
+        : registrationNumber(reg), model(m), price(p) {
+    }
+
+    // 基类析构函数必须是 virtual，否则 delete 基类指针时不会调用派生类析构函数
+    virtual ~Vehicle() {
+    }
+
+    // virtual + 基类指针/引用 = 运行时多态
+    virtual void print() const {
+        cout &lt;&lt; &quot;Registration: &quot; &lt;&lt; registrationNumber
+             &lt;&lt; &quot;, Model: &quot; &lt;&lt; model
+             &lt;&lt; &quot;, Price: &quot; &lt;&lt; price &lt;&lt; &quot; RMB&quot; &lt;&lt; endl;
+    }
+};
+
+class Car : public Vehicle {
+private:
+    string color;
+
+public:
+    Car(int reg, const string&amp; m, double p, const string&amp; c)
+        : Vehicle(reg, m, p), color(c) {
+    }
+
+    ~Car() override {
+    }
+
+    void print() const override {
+        Vehicle::print();                 // 先输出基类部分
+        cout &lt;&lt; &quot;Car color: &quot; &lt;&lt; color &lt;&lt; endl;
+    }
+};
+
+class Motorbike : public Vehicle {
+private:
+    int engineCapacity;
+
+public:
+    Motorbike(int reg, const string&amp; m, double p, int ec)
+        : Vehicle(reg, m, p), engineCapacity(ec) {
+    }
+
+    ~Motorbike() override {
+    }
+
+    void print() const override {
+        Vehicle::print();
+        cout &lt;&lt; &quot;Engine capacity: &quot; &lt;&lt; engineCapacity &lt;&lt; &quot;cc&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    // 用基类指针数组保存不同派生类对象，体现多态
+    Vehicle* vehicles[3];
+    vehicles[0] = new Car(1001, &quot;Toyota Camry&quot;, 210000, &quot;White&quot;);
+    vehicles[1] = new Car(1002, &quot;BMW X5&quot;, 680000, &quot;Black&quot;);
+    vehicles[2] = new Motorbike(2001, &quot;Honda CBR&quot;, 78000, 600);
+
+    cout &lt;&lt; &quot;\n--- Vehicle information ---&quot; &lt;&lt; endl;
+    for (int i = 0; i &lt; 3; ++i) {
+        vehicles[i]-&gt;print();             // 动态绑定：实际调用 Car/Motorbike 的 print()
+        cout &lt;&lt; &quot;----------------------------&quot; &lt;&lt; endl;
+    }
+
+    // 通过基类指针释放对象；虚析构保证派生类析构也被调用
+    for (int i = 0; i &lt; 3; ++i) {
+        delete vehicles[i];
+        vehicles[i] = nullptr;
+    }
+
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-2">
+  <h2>02 · Task 2 · Passenger / Flight</h2>
+  <p style="color:var(--muted);margin-top:-6px;">类设计、封装、getter/setter、对象指针、vector</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>task2_airline.cpp · 点击折叠/展开</span></summary>
+    <pre>// 第二题：Passenger 与 Flight 机票预订系统
+// 考点：类的设计、构造函数/析构函数、封装、getter/setter、对象指针、vector
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Passenger {
+private:
+    string passportNumber;
+    string name;
+
+public:
+    Passenger(const string&amp; passport, const string&amp; n)
+        : passportNumber(passport), name(n) {
+    }
+
+    ~Passenger() {
+    }
+
+    // setters
+    void setPassportNumber(const string&amp; passport) {
+        passportNumber = passport;
+    }
+
+    void setName(const string&amp; n) {
+        name = n;
+    }
+
+    // getters
+    string getPassportNumber() const {
+        return passportNumber;
+    }
+
+    string getName() const {
+        return name;
+    }
+
+    void print() const {
+        cout &lt;&lt; &quot;Passenger: &quot; &lt;&lt; name
+             &lt;&lt; &quot; (passport: &quot; &lt;&lt; passportNumber &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+};
+
+class Flight {
+private:
+    string flightNumber;
+    string destination;
+    double ticketPrice;
+    // Flight 只记录乘客指针，不拥有 Passenger 对象；
+    // Passenger 由 main 创建和释放，避免重复 delete。
+    vector&lt;Passenger*&gt; passengers;
+
+public:
+    Flight(const string&amp; no, const string&amp; dest, double price)
+        : flightNumber(no), destination(dest), ticketPrice(price) {
+    }
+
+    ~Flight() {
+        // 不 delete passengers：乘客对象的生命周期由 main 管理
+    }
+
+    // 为一名乘客购买机票；成功返回 true
+    bool purchaseTicket(Passenger* p) {
+        if (p == nullptr) {
+            return false;
+        }
+        passengers.push_back(p);
+        cout &lt;&lt; p-&gt;getName() &lt;&lt; &quot; purchased a ticket for flight &quot;
+             &lt;&lt; flightNumber &lt;&lt; endl;
+        return true;
+    }
+
+    // 显示航班信息和所有已登记乘客
+    void print() const {
+        cout &lt;&lt; &quot;\nFlight information&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Flight number: &quot; &lt;&lt; flightNumber &lt;&lt; endl;
+        cout &lt;&lt; &quot;Destination: &quot; &lt;&lt; destination &lt;&lt; endl;
+        cout &lt;&lt; &quot;Ticket price: &quot; &lt;&lt; ticketPrice &lt;&lt; &quot; RMB&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Registered passengers:&quot; &lt;&lt; endl;
+
+        if (passengers.empty()) {
+            cout &lt;&lt; &quot;  (none)&quot; &lt;&lt; endl;
+        } else {
+            for (const Passenger* p : passengers) {
+                p-&gt;print();
+            }
+        }
+    }
+};
+
+int main() {
+    // 动态创建乘客对象
+    Passenger* p1 = new Passenger(&quot;E12345678&quot;, &quot;Alice&quot;);
+    Passenger* p2 = new Passenger(&quot;E87654321&quot;, &quot;Bob&quot;);
+    Passenger* p3 = new Passenger(&quot;E13572468&quot;, &quot;Carol&quot;);
+
+    // 动态创建航班对象
+    Flight* flight = new Flight(&quot;CA1234&quot;, &quot;Beijing&quot;, 1250.0);
+
+    // 添加几名乘客
+    flight-&gt;purchaseTicket(p1);
+    flight-&gt;purchaseTicket(p2);
+    flight-&gt;purchaseTicket(p3);
+
+    // 显示航班和乘客信息
+    flight-&gt;print();
+
+    // 先删除 Flight，再删除 Passenger；
+    // Flight 不拥有乘客，因此不会发生重复释放。
+    delete flight;
+    delete p1;
+    delete p2;
+    delete p3;
+
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-3">
+  <h2>03 · Task 3 · Room / Reservation</h2>
+  <p style="color:var(--muted);margin-top:-6px;">对象组合、引用已有对象、const 成员函数、动态内存</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>task3_hotel.cpp · 点击折叠/展开</span></summary>
+    <pre>// 第三题：Room 与 Reservation 酒店预订系统
+// 考点：对象组合/引用已有对象、const 成员函数、封装、动态内存管理
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Room {
+private:
+    int roomNumber;
+    double pricePerNight;
+
+public:
+    Room(int no, double price)
+        : roomNumber(no), pricePerNight(price) {
+    }
+
+    ~Room() {
+    }
+
+    int getRoomNumber() const {
+        return roomNumber;
+    }
+
+    double getPricePerNight() const {
+        return pricePerNight;
+    }
+
+    // 价格可以修改，但不允许负数
+    void setPricePerNight(double price) {
+        if (price &gt;= 0.0) {
+            pricePerNight = price;
+        }
+    }
+
+    // 按题目要求输出：Room 808 - 888 RMB
+    void print() const {
+        cout &lt;&lt; &quot;Room &quot; &lt;&lt; roomNumber
+             &lt;&lt; &quot; - &quot; &lt;&lt; pricePerNight &lt;&lt; &quot; RMB&quot; &lt;&lt; endl;
+    }
+};
+
+class Reservation {
+private:
+    Room* room;   // 指向已经存在的房间对象，Reservation 不拥有它
+    int nights;   // 入住晚数
+
+public:
+    Reservation(Room* r, int n)
+        : room(r), nights(n &gt; 0 ? n : 1) {
+    }
+
+    ~Reservation() {
+        // 不 delete room：房间由 main 创建和释放，Reservation 只借用
+    }
+
+    void setNights(int n) {
+        if (n &gt; 0) {
+            nights = n;
+        }
+    }
+
+    int getNights() const {
+        return nights;
+    }
+
+    // 总费用 = 晚数 × 房间当前价格
+    double calculateTotal() const {
+        if (room == nullptr) {
+            return 0.0;
+        }
+        return nights * room-&gt;getPricePerNight();
+    }
+
+    // 按题目要求输出：房间号 晚数 - 总价 RMB
+    void print() const {
+        if (room == nullptr) {
+            return;
+        }
+        cout &lt;&lt; room-&gt;getRoomNumber() &lt;&lt; &quot; &quot; &lt;&lt; nights
+             &lt;&lt; &quot; - &quot; &lt;&lt; calculateTotal() &lt;&lt; &quot; RMB&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    // 创建几个房间对象
+    Room* r1 = new Room(808, 888);
+    Room* r2 = new Room(1206, 1288);
+    Room* r3 = new Room(502, 588);
+
+    r1-&gt;print();
+    r2-&gt;print();
+    r3-&gt;print();
+
+    // 预订 r1，住 3 晚
+    Reservation* res = new Reservation(r1, 3);
+    cout &lt;&lt; &quot;Initial total: &quot; &lt;&lt; res-&gt;calculateTotal() &lt;&lt; &quot; RMB&quot; &lt;&lt; endl;
+
+    // 修改房间价格和入住晚数，再计算一次
+    r1-&gt;setPricePerNight(999);
+    res-&gt;setNights(5);
+
+    cout &lt;&lt; &quot;After changing price and nights:&quot; &lt;&lt; endl;
+    res-&gt;print();
+
+    // Reservation 不拥有 Room，所以先删除 Reservation，再删除 Room
+    delete res;
+    delete r1;
+    delete r2;
+    delete r3;
+
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-4">
+  <h2>04 · Task 4 · Book / Library</h2>
+  <p style="color:var(--muted);margin-top:-6px;">所有权、vector、动态内存、输入输出</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>task4_library.cpp · 点击折叠/展开</span></summary>
+    <pre>// 第四题：Book 与 Library 图书馆管理系统
+// 考点：封装、对象集合、所有权、动态内存、输入输出格式
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Book {
+private:
+    int id;
+    string title;
+    int year;
+    int availableCopies;
+
+public:
+    Book(int i, const string&amp; t, int y, int copies)
+        : id(i), title(t), year(y), availableCopies(copies &lt; 0 ? 0 : copies) {
+    }
+
+    ~Book() {
+    }
+
+    int getId() const {
+        return id;
+    }
+
+    string getTitle() const {
+        return title;
+    }
+
+    int getYear() const {
+        return year;
+    }
+
+    int getAvailableCopies() const {
+        return availableCopies;
+    }
+
+    // 可借数量不能为负数；非法输入时保持原值
+    void setAvailableCopies(int copies) {
+        if (copies &lt; 0) {
+            cout &lt;&lt; &quot;Available copies cannot be negative.&quot; &lt;&lt; endl;
+            return;
+        }
+        availableCopies = copies;
+    }
+
+    // 题目要求格式：Name_of_the_book: year (available: 5)
+    void print() const {
+        cout &lt;&lt; title &lt;&lt; &quot;: &quot; &lt;&lt; year
+             &lt;&lt; &quot; (available: &quot; &lt;&lt; availableCopies &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+};
+
+class Library {
+private:
+    string name;
+    string address;
+    string contactNumber;
+    // Library 拥有这些 Book 对象：addBook 接管所有权，
+    // 析构函数和 removeBook 负责 delete，避免内存泄漏。
+    vector&lt;Book*&gt; books;
+
+public:
+    Library(const string&amp; n, const string&amp; a, const string&amp; c)
+        : name(n), address(a), contactNumber(c) {
+    }
+
+    ~Library() {
+        for (Book* b : books) {
+            delete b;
+        }
+        books.clear();
+    }
+
+    // 添加一本书，Library 接管该指针的所有权
+    void addBook(Book* b) {
+        if (b != nullptr) {
+            books.push_back(b);
+        }
+    }
+
+    // 按 ID 删除一本书；找到后释放对象并从集合中移除
+    bool removeBook(int id) {
+        for (size_t i = 0; i &lt; books.size(); ++i) {
+            if (books[i]-&gt;getId() == id) {
+                delete books[i];
+                books.erase(books.begin() + i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // 显示图书馆信息和当前所有藏书
+    void print() const {
+        cout &lt;&lt; &quot;\nLibrary: &quot; &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; &quot;Address: &quot; &lt;&lt; address &lt;&lt; endl;
+        cout &lt;&lt; &quot;Contact: &quot; &lt;&lt; contactNumber &lt;&lt; endl;
+        cout &lt;&lt; &quot;Books:&quot; &lt;&lt; endl;
+
+        if (books.empty()) {
+            cout &lt;&lt; &quot;  (no books)&quot; &lt;&lt; endl;
+        } else {
+            for (const Book* b : books) {
+                b-&gt;print();
+            }
+        }
+    }
+};
+
+int main() {
+    // Library 动态创建
+    Library* lib = new Library(&quot;City Library&quot;,
+                               &quot;No. 1 Reading Road&quot;,
+                               &quot;010-12345678&quot;);
+
+    // 创建几本书并加入图书馆；加入后由 Library 拥有
+    lib-&gt;addBook(new Book(1, &quot;C++ Primer&quot;, 2013, 5));
+    lib-&gt;addBook(new Book(2, &quot;Effective C++&quot;, 2005, 3));
+    lib-&gt;addBook(new Book(3, &quot;Clean Code&quot;, 2008, 4));
+    lib-&gt;addBook(new Book(4, &quot;The C++ Programming Language&quot;, 2013, 2));
+
+    cout &lt;&lt; &quot;Before removal:&quot; &lt;&lt; endl;
+    lib-&gt;print();
+
+    // 让用户输入要删除的书号，输入 0 结束
+    cout &lt;&lt; &quot;\nEnter book IDs to remove (0 to finish): &quot; &lt;&lt; endl;
+    int id;
+    while (cin &gt;&gt; id &amp;&amp; id != 0) {
+        if (lib-&gt;removeBook(id)) {
+            cout &lt;&lt; &quot;Book &quot; &lt;&lt; id &lt;&lt; &quot; removed.&quot; &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; &quot;Book &quot; &lt;&lt; id &lt;&lt; &quot; not found.&quot; &lt;&lt; endl;
+        }
+    }
+
+    cout &lt;&lt; &quot;\nAfter removal:&quot; &lt;&lt; endl;
+    lib-&gt;print();
+
+    // delete lib 会调用 Library 析构函数，释放馆藏中剩余的书
+    delete lib;
+
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-5">
+  <h2>05 · Extra · Clock</h2>
+  <p style="color:var(--muted);margin-top:-6px;">构造函数、getter、格式化输出</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_clock.cpp · 点击折叠/展开</span></summary>
+    <pre>// 额外练习：Clock 类（封装、构造函数、getter、格式化输出）
+// 从标准输入读取 hour minute second，输出格式化时间和原始 getter 值。
+#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+class Clock {
+private:
+    int hour;
+    int minute;
+    int second;
+
+public:
+    Clock(int h, int m, int s) : hour(h), minute(m), second(s) {}
+
+    int getHour() const { return hour; }
+    int getMin() const { return minute; }
+    int getSec() const { return second; }
+
+    // 输出 HH:MM:SS，不足两位补 0
+    void print() const {
+        cout &lt;&lt; setfill(&#x27;0&#x27;) &lt;&lt; setw(2) &lt;&lt; hour &lt;&lt; &quot;:&quot;
+             &lt;&lt; setw(2) &lt;&lt; minute &lt;&lt; &quot;:&quot;
+             &lt;&lt; setw(2) &lt;&lt; second &lt;&lt; endl;
+    }
+};
+
+int main() {
+    int h, m, s;
+    if (cin &gt;&gt; h &gt;&gt; m &gt;&gt; s) {
+        Clock c(h, m, s);
+        c.print();
+        cout &lt;&lt; c.getHour() &lt;&lt; &quot;:&quot; &lt;&lt; c.getMin() &lt;&lt; &quot;:&quot; &lt;&lt; c.getSec() &lt;&lt; endl;
+    }
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-6">
+  <h2>06 · Extra · Point operator+</h2>
+  <p style="color:var(--muted);margin-top:-6px;">运算符重载</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_point.cpp · 点击折叠/展开</span></summary>
+    <pre>// 额外练习：Point 类的 operator+ 重载
+// 从标准输入读取两个点 x1 y1 x2 y2，输出相加后的点。
+#include &lt;iostream&gt;
+using namespace std;
+
+class Point {
+private:
+    int x;
+    int y;
+
+public:
+    Point(int x = 0, int y = 0) : x(x), y(y) {}
+
+    // 成员函数形式重载二元运算符 +
+    Point operator+(const Point&amp; other) const {
+        return Point(x + other.x, y + other.y);
+    }
+
+    void print() const {
+        cout &lt;&lt; &quot;(&quot; &lt;&lt; x &lt;&lt; &quot;, &quot; &lt;&lt; y &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    int x1, y1, x2, y2;
+    if (cin &gt;&gt; x1 &gt;&gt; y1 &gt;&gt; x2 &gt;&gt; y2) {
+        Point a(x1, y1);
+        Point b(x2, y2);
+        Point c = a + b;
+        c.print();
+    }
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-7">
+  <h2>07 · Extra · Login</h2>
+  <p style="color:var(--muted);margin-top:-6px;">构造函数、析构函数、getter/setter</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_login.cpp · 点击折叠/展开</span></summary>
+    <pre>// 额外练习：Login 类（构造函数、析构函数、getter/setter）
+// 输入：username password newPassword
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Login {
+private:
+    string username;
+    int password;
+
+public:
+    Login(const string&amp; u, int p) : username(u), password(p) {}
+
+    ~Login() {}
+
+    string getUsername() const { return username; }
+    int getPassword() const { return password; }
+
+    void setUsername(const string&amp; u) { username = u; }
+    void setPassword(int p) { password = p; }
+
+    void print() const {
+        cout &lt;&lt; username &lt;&lt; &quot; &quot; &lt;&lt; password &lt;&lt; endl;
+    }
+};
+
+int main() {
+    string username;
+    int password, newPassword;
+    if (cin &gt;&gt; username &gt;&gt; password &gt;&gt; newPassword) {
+        Login user(username, password);
+        user.print();
+        user.setPassword(newPassword);
+        cout &lt;&lt; user.getUsername() &lt;&lt; &quot; &quot; &lt;&lt; user.getPassword() &lt;&lt; endl;
+    }
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-8">
+  <h2>08 · Extra · Fruit / Lemon / Apple</h2>
+  <p style="color:var(--muted);margin-top:-6px;">继承、虚函数、运算符重载</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_fruit.cpp · 点击折叠/展开</span></summary>
+    <pre>// 额外练习：Fruit / Lemon / Apple 继承与运算符重载
+// 输入：name price weight1 weight2
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Fruit {
+protected:
+    string name;
+    double price;
+
+public:
+    Fruit(const string&amp; n, double p) : name(n), price(p) {}
+
+    // 基类析构函数用 virtual，保证通过基类指针删除派生类对象时正确析构
+    virtual ~Fruit() {}
+
+    string getName() const { return name; }
+    double getPrice() const { return price; }
+
+    virtual void print() const {
+        cout &lt;&lt; name &lt;&lt; &quot; - &quot; &lt;&lt; price &lt;&lt; &quot; RMB&quot; &lt;&lt; endl;
+    }
+};
+
+class Lemon : public Fruit {
+private:
+    double weight; // 单位：kg
+
+public:
+    Lemon(const string&amp; n, double p, double w)
+        : Fruit(n, p), weight(w) {}
+
+    ~Lemon() override {}
+
+    double getWeight() const { return weight; }
+
+    // 两个柠檬的重量相加，返回新的 Lemon 对象
+    Lemon operator+(const Lemon&amp; other) const {
+        return Lemon(name, price, weight + other.weight);
+    }
+
+    void print() const override {
+        Fruit::print();
+        cout &lt;&lt; &quot;Lemon weight: &quot; &lt;&lt; weight &lt;&lt; &quot; kg&quot; &lt;&lt; endl;
+    }
+};
+
+class Apple : public Fruit {
+private:
+    string colour;
+
+public:
+    Apple(const string&amp; n, double p, const string&amp; c)
+        : Fruit(n, p), colour(c) {}
+
+    ~Apple() override {}
+
+    string getColour() const { return colour; }
+
+    void print() const override {
+        Fruit::print();
+        cout &lt;&lt; &quot;Apple colour: &quot; &lt;&lt; colour &lt;&lt; endl;
+    }
+};
+
+int main() {
+    string name;
+    double price, w1, w2;
+    if (cin &gt;&gt; name &gt;&gt; price &gt;&gt; w1 &gt;&gt; w2) {
+        Lemon l1(name, price, w1);
+        Lemon l2(name, price, w2);
+        Apple a(&quot;Apple&quot;, 3.2, &quot;Red&quot;);
+
+        Lemon sum = l1 + l2;
+
+        l1.print();
+        l2.print();
+        a.print();
+        cout &lt;&lt; &quot;Sum of two lemons:&quot; &lt;&lt; endl;
+        sum.print();
+    }
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-9">
+  <h2>09 · Extra · new / delete</h2>
+  <p style="color:var(--muted);margin-top:-6px;">动态内存</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_dynamic.cpp · 点击折叠/展开</span></summary>
+    <pre>// 额外练习：new / delete 动态分配一个整数
+// 输入一个整数，动态分配后输出。
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int value;
+    if (cin &gt;&gt; value) {
+        int* p = new int(value); // 在堆上分配一个 int，并初始化
+        cout &lt;&lt; *p &lt;&lt; endl;      // 输出该值
+        delete p;                // 释放内存，避免内存泄漏
+        p = nullptr;
+    }
+    return 0;
+}
+</pre>
+  </details>
+</section>
+<section class="review-section" id="code-10">
+  <h2>10 · Extra · Student encapsulation</h2>
+  <p style="color:var(--muted);margin-top:-6px;">封装、private、setter/getter</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_student.cpp · 点击折叠/展开</span></summary>
+    <pre>// 额外练习：修复 Student 类的封装错误
+// 原错误：ID 是 private，main 中不能直接 s.ID = 1001；
+// 解决：提供 public 的 setter/getter。输入一个 ID 并输出。
+#include &lt;iostream&gt;
+using namespace std;
+
+class Student {
+private:
+    int ID;
+
+public:
+    Student() : ID(0) {}
+
+    void setID(int id) {
+        ID = id;
+    }
+
+    int getID() const {
+        return ID;
+    }
+};
+
+int main() {
+    int id;
+    if (cin &gt;&gt; id) {
+        Student s;
+        s.setID(id);
+        cout &lt;&lt; s.getID() &lt;&lt; endl;
+    }
+    return 0;
+}
+</pre>
+  </details>
+</section>
+  </main>
+</body>
+</html>

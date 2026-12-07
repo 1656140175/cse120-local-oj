@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE120 OOP · Exam Review</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="review-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C++</div>
+      <div>
+        <div class="brand-title">CSE120 // REVIEW</div>
+        <div class="brand-sub">Programming Principles II · OOP</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../../index.html">题库</a>
+      <a href="quiz.html">理论测验</a>
+      <a href="calc.html">计算题</a>
+      <a class="active" href="review.html">复习资料</a>
+      <a href="reference.html">标准代码</a>
+      <a href="Week%2014%20Manuscript%20for%20C%20%20%20exam.pdf" target="_blank" rel="noopener">原版 PDF</a>
+    </nav>
+    <div class="top-status">
+      <span class="dot dot-ok"></span>
+      <span>English original + 中文解析</span>
+    </div>
+  </header>
+
+  <main class="review-shell">
+    <section class="review-hero">
+      <div class="eyebrow">FINAL EXAM REVIEW · DECEMBER 2026</div>
+      <h1>Programming Principles II — OOP</h1>
+      <p>
+        Professor: Dr Jelena M. Andrić · CSE120. The exam is <b>closed-book</b>, duration <b>1.5 hours</b>.
+        This page keeps the original English questions and adds Chinese explanations for revision.
+      </p>
+      <div class="review-actions" style="margin-top:18px;">
+        <button class="btn btn-run" id="expandAll">展开全部答案</button>
+        <button class="btn btn-ghost" id="collapseAll">收起全部答案</button>
+        <a class="btn btn-ghost" href="Week%2014%20Manuscript%20for%20C%20%20%20exam.pdf" target="_blank" rel="noopener">打开原版 PDF</a>
+      </div>
+      <div class="review-toc">
+        <a href="#part1">Part 1 · Theoretical questions (1–25)</a>
+        <a href="#part2">Part 2 · Coding tasks (1–4)</a>
+        <a href="../../index.html">进入本地 OJ 训练</a>
+      </div>
+    </section>
+
+    <section class="review-section" id="part1">
+      <h2>Part 1 · Theoretical questions</h2>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">01</span><span>What is the main difference between procedural programming and OOP?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>面向过程（procedural）以“函数/步骤”为中心，数据和对数据的操作是分开的；面向对象（OOP）以“对象”为中心，把数据和操作封装在类中，并通过封装、继承、多态组织程序。OOP 更强调模块化、复用和可维护性。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">02</span><span>What is abstraction in OOP?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>抽象是隐藏复杂的实现细节，只暴露必要的接口/行为。例如类只公开 <code>print()</code>、<code>getPrice()</code>，使用者不需要知道内部如何存储数据。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">03</span><span>What is encapsulation?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>封装是把数据（成员变量）和操作数据的方法放在同一个类中，并通过 <code>private</code>/<code>protected</code>/<code>public</code> 控制访问。通常将数据设为 private，通过 public 的 getter/setter 访问，从而保护数据不被随意修改。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">04</span><span>What is inheritance?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>继承是派生类（derived class）获得基类（base class）成员和方法的机制，表示 “is-a” 关系。它可以复用代码，并在基类基础上增加或重写功能。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">05</span><span>What is polymorphism?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>多态是“同一接口，不同实现”。编译时多态包括函数重载/运算符重载；运行时多态通过 <code>virtual</code> 函数和基类指针/引用调用派生类重写函数实现。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">06</span><span>What is the difference between a class and an object in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>类是“蓝图/类型”，定义数据成员和成员函数；对象是类的一个具体实例，拥有自己的成员变量值，占用内存。例如 <code>Car</code> 是类，<code>Car c(1001, ...)</code> 是对象。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">07</span><span>What is the difference between private, protected and public access specifiers in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>
+          <code>private</code>：只有本类成员/友元可访问；<br>
+          <code>protected</code>：本类和派生类可访问；<br>
+          <code>public</code>：任何代码都可访问。<br>
+          继承时还会影响基类成员在派生类中的访问级别。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">08</span><span>Identify the class members and methods from the following class:</span></summary>
+        <div class="qa-a">
+<pre>class Clock {
+private:
+    int hour;
+    int minute;
+    int second;
+public:
+    Clock (int h, int m, int s);
+    int getHour ();
+    int getMin ();
+    int getSec ();
+    void print ();
+};</pre>
+          <b>中文：</b>数据成员（class members / data members）：<code>hour</code>、<code>minute</code>、<code>second</code>，都是 private。成员函数（methods）：构造函数 <code>Clock(int,int,int)</code>、<code>getHour()</code>、<code>getMin()</code>、<code>getSec()</code>、<code>print()</code>，都是 public。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">09</span><span>Find the error in the following code:</span></summary>
+        <div class="qa-a">
+<pre>class Student {
+private:
+    int ID;
+}
+int main () {
+    Student s;
+    s.ID = 1001;
+    return 0;
+}</pre>
+          <b>中文：</b>至少有两个错误：
+          <ol>
+            <li>类定义末尾缺少分号：应该是 <code>};</code>。</li>
+            <li><code>ID</code> 是 private，<code>main()</code> 不能直接 <code>s.ID = 1001;</code>；应提供 public 的 <code>setID()</code>，或使用 friend/改为 public（推荐 setter）。</li>
+          </ol>
+          另外 <code>ID</code> 没有初始化，构造时应初始化它。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">10</span><span>The following class is provided: Login. Implement constructor, destructor and access methods.</span></summary>
+        <div class="qa-a">
+<pre>class Login {
+private:
+    string username;
+    int password;
+};</pre>
+          <b>中文参考实现：</b>
+<pre>class Login {
+private:
+    string username;
+    int password;
+public:
+    Login(const string&amp; u, int p) : username(u), password(p) {}
+    ~Login() {}
+    string getUsername() const { return username; }
+    int getPassword() const { return password; }
+    void setUsername(const string&amp; u) { username = u; }
+    void setPassword(int p) { password = p; }
+};</pre>
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">11</span><span>What is operator overloading in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>运算符重载是为用户自定义类型重新定义已有运算符的含义，例如为 <code>Point</code> 定义 <code>operator+</code>，使 <code>a + b</code> 可以按点的坐标相加。它让自定义类型用起来像内置类型一样自然。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">12</span><span>Identify the operator being overloaded:</span></summary>
+        <div class="qa-a">
+<pre>class Point {
+private:
+    int x, y;
+public:
+    Point operator+ (Point P) {
+        return Point { x + P.x, y + P.y };
+    }
+};</pre>
+          <b>中文：</b>重载的是二元运算符 <code>+</code>（<code>operator+</code>），以成员函数形式实现；返回两个 Point 坐标相加后的新 Point。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">13</span><span>Why do we use operator overloading in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>让自定义类型支持自然的运算符语法（如 <code>a + b</code>、<code>cout &lt;&lt; obj</code>），提高可读性和一致性；使代码更直观，也便于复用。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">14</span><span>Which operators can be overloaded in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>大多数 C++ 运算符都可以重载，例如算术、比较、赋值、下标、函数调用、输入输出等。不能重载的包括：<code>.</code>（成员访问）、<code>.*</code>（成员指针访问）、<code>::</code>（作用域解析）、<code>?:</code>（三目）、<code>sizeof</code>、<code>typeid</code>、<code>alignof</code>、<code>noexcept</code> 等；也不能改变运算符的优先级、结合性和操作数个数。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">15</span><span>The following class is provided: School. Implement constructor, destructor and access methods.</span></summary>
+        <div class="qa-a">
+<pre>class School {
+private:
+    int schoolID;
+    string name;
+};</pre>
+          <b>中文参考实现：</b>
+<pre>class School {
+private:
+    int schoolID;
+    string name;
+public:
+    School(int id, const string&amp; n) : schoolID(id), name(n) {}
+    ~School() {}
+    int getSchoolID() const { return schoolID; }
+    string getName() const { return name; }
+    void setSchoolID(int id) { schoolID = id; }
+    void setName(const string&amp; n) { name = n; }
+};</pre>
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">16</span><span>Why do we use inheritance in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>代码复用；表达 “is-a” 关系；把共同属性和行为放在基类，派生类只写差异；配合虚函数实现运行时多态；便于扩展和维护。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">17</span><span>What is function overriding?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>派生类重新定义基类中的 <code>virtual</code> 函数，函数名、参数列表和返回类型兼容。通过基类指针/引用调用时，运行时动态绑定到派生类版本。C++11 可用 <code>override</code> 让编译器检查是否真的重写。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">18</span><span>What is the base class and what is derived class?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>基类（base class / parent）是被继承的类，提供共同成员；派生类（derived class / child）继承基类，获得基类成员并可增加/重写功能。例如 <code>Vehicle</code> 是基类，<code>Car</code> 是派生类。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">19</span><span>Draw the class hierarchy of the following classes: Employee, Engineer, Manager and Designer.</span></summary>
+        <div class="qa-a">
+          <b>中文：</b>通常 Employee 是基类，Engineer、Manager、Designer 都继承 Employee：
+<pre>          Employee
+         /   |    \
+   Engineer Manager Designer</pre>
+          如果题目另有说明（例如 Manager 管理 Engineer），按题目关系调整；考试中画出箭头指向基类即可。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">20</span><span>Fruit / Lemon / Apple: implement derived classes and operator +.</span></summary>
+        <div class="qa-a">
+<pre>class Fruit {
+private:
+    string name;
+    double price;
+};</pre>
+          <b>中文参考实现（节选）：</b>
+<pre>class Fruit {
+protected:
+    string name;
+    double price;
+public:
+    Fruit(const string&amp; n, double p) : name(n), price(p) {}
+    virtual ~Fruit() {}
+    virtual void print() const { cout &lt;&lt; name &lt;&lt; " " &lt;&lt; price &lt;&lt; endl; }
+};
+
+class Lemon : public Fruit {
+    double weight;
+public:
+    Lemon(const string&amp; n, double p, double w) : Fruit(n, p), weight(w) {}
+    double getWeight() const { return weight; }
+    Lemon operator+(const Lemon&amp; other) const {
+        return Lemon(name, price, weight + other.weight);
+    }
+};
+
+class Apple : public Fruit {
+    string colour;
+public:
+    Apple(const string&amp; n, double p, const string&amp; c) : Fruit(n, p), colour(c) {}
+    string getColour() const { return colour; }
+};</pre>
+          完整可运行版本见 <a href="code/extra_fruit.cpp">code/extra_fruit.cpp</a>。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">21</span><span>What is the purpose of the new and the delete operators in C++?</span></summary>
+        <div class="qa-a">
+          <b>中文：</b><code>new</code> 在堆上动态分配内存并调用构造函数，返回指针；<code>delete</code> 调用析构函数并释放内存。数组用 <code>new[]</code>/<code>delete[]</code>。它们用于生命周期需要手动控制的对象，但必须成对使用，避免内存泄漏和重复释放。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">22</span><span>Write a C++ program that dynamically allocates memory for one integer, assigns 100, displays it, and releases it.</span></summary>
+        <div class="qa-a">
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int* p = new int(100);
+    cout &lt;&lt; *p &lt;&lt; endl;
+    delete p;
+    p = nullptr;
+    return 0;
+}</pre>
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">23</span><span>Identify the inheritance type used in the following code:</span></summary>
+        <div class="qa-a">
+<pre>class Vehicle {
+};
+class Car: Vehicle {
+};</pre>
+          <b>中文：</b><code>class</code> 的默认继承方式是 <b>private inheritance</b>（私有继承），因为这里没有写 <code>public</code>。如果写 <code>class Car : public Vehicle</code> 才是公有继承。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">24</span><span>What does the key word virtual mean in the following declaration? virtual void draw ();</span></summary>
+        <div class="qa-a">
+          <b>中文：</b><code>virtual</code> 表示这是一个虚函数，支持运行时多态。派生类可以重写它；通过基类指针/引用调用 <code>draw()</code> 时，会根据实际对象类型调用对应的派生类版本（通常通过 vtable 实现）。
+        </div>
+      </details>
+
+      <details class="qa" open>
+        <summary class="qa-q"><span class="qa-num">25</span><span>What is the purpose of the following declaration? void print () override;</span></summary>
+        <div class="qa-a">
+          <b>中文：</b><code>override</code> 是 C++11 关键字，表示这个函数重写基类的虚函数。它让编译器检查签名是否真的匹配；如果基类没有对应的 virtual 函数或签名不一致，会编译报错，防止“以为重写了其实没有”。
+        </div>
+      </details>
+    </section>
+
+    <section class="review-section" id="part2">
+      <h2>Part 2 · Coding tasks</h2>
+      <p style="color:var(--muted);line-height:1.8;">
+        完整标准代码（含详细中文注释）集中在 <a href="reference.html">标准代码参考页</a>；
+        也可以直接在 <a href="../../index.html">本地 OJ</a> 里写代码并提交。
+      </p>
+
+      <div class="qa">
+        <div class="qa-q"><span class="qa-num">01</span><span>Vehicle, Car and Motorbike — inheritance and polymorphism</span></div>
+        <div class="qa-a">
+          <p><b>Original task:</b> Implement a base class Vehicle with <code>int registration number</code>, <code>string model</code>, and <code>double price</code>; constructor, destructor, and <code>virtual print()</code>. Implement Car (additional <code>string color</code>) and Motorbike (additional <code>int engineCapacity</code>), both publicly inheriting Vehicle, with constructor, destructor, and overridden <code>print()</code>. In <code>main()</code>, create two Car objects and one Motorbike object, call <code>print()</code>, and delete all objects.</p>
+          <p><b>中文要点：</b>基类析构函数要加 <code>virtual</code>；用 <code>Vehicle*</code> 数组保存派生类对象；<code>print()</code> 用 <code>override</code>；最后通过基类指针 <code>delete</code>。</p>
+          <p><a href="code/task1_vehicle.cpp">查看完整参考代码 →</a></p>
+        </div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-q"><span class="qa-num">02</span><span>Passenger and Flight — airline reservation</span></div>
+        <div class="qa-a">
+          <p><b>Original task:</b> Passenger has a passport number and name; constructor, setters/getters, destructor. Flight has a flight number, destination, ticket price; method for purchasing a ticket, constructor, destructor, method for displaying flight information and all registered passengers. In <code>main()</code>, create passengers and one Flight, add passengers, call <code>print()</code>, delete all objects.</p>
+          <p><b>中文要点：</b>Flight 只保存 <code>Passenger*</code>，不拥有 Passenger；main 负责 delete 乘客。Flight 的 <code>print()</code> 遍历乘客列表。</p>
+          <p><a href="code/task2_airline.cpp">查看完整参考代码 →</a></p>
+        </div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-q"><span class="qa-num">03</span><span>Room and Reservation — hotel reservation</span></div>
+        <div class="qa-a">
+          <p><b>Original task:</b> Room has room number and price per night; display <code>Room 808 - 888 RMB</code>. Reservation refers to an existing Room object and contains nights; calculate total as nights × current room price; display <code>room_ number_of_nights - total_price RMB</code>. Reservation does not create or destroy the Room. In <code>main()</code>, create rooms and one Reservation, display total, change price and nights, print again, delete all objects.</p>
+          <p><b>中文要点：</b>Reservation 用 <code>Room*</code> 指向已有房间；析构函数不要 <code>delete room</code>；<code>calculateTotal()</code> 每次读取当前房价。</p>
+          <p><a href="code/task3_hotel.cpp">查看完整参考代码 →</a></p>
+        </div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-q"><span class="qa-num">04</span><span>Book and Library — library management</span></div>
+        <div class="qa-a">
+          <p><b>Original task:</b> Book has ID, title, publication year, available copies; copies cannot be negative; display <code>Name_of_the_book: year (available: 5)</code>. Library has name, address, contact number, collection of books; constructor, destructor, <code>print()</code>, add/remove books. In <code>main()</code>, create books and one Library, add books, ask the user which books to remove, remove them, print the current collection, delete all objects.</p>
+          <p><b>中文要点：</b>Library 拥有加入的 Book，析构函数和 <code>removeBook()</code> 负责 delete；main 不要再 delete 已加入的书，避免重复释放。</p>
+          <p><a href="code/task4_library.cpp">查看完整参考代码 →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="review-section">
+      <h2>Extra practice in the local OJ</h2>
+      <p style="color:var(--muted);line-height:1.8;">题库还包含 6 道小题：Clock、Point 运算符重载、Login、Fruit 继承、new/delete、Student 封装修复。打开 <a href="../../index.html">本地 OJ</a> 可直接写代码并提交评测。</p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('expandAll').addEventListener('click', () => {
+      document.querySelectorAll('details.qa').forEach((d) => { d.open = true; });
+    });
+    document.getElementById('collapseAll').addEventListener('click', () => {
+      document.querySelectorAll('details.qa').forEach((d) => { d.open = false; });
+    });
+  </script>
+</body>
+</html>

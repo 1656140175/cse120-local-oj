@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE120 OOP · Theory Quiz</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="review-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C++</div>
+      <div>
+        <div class="brand-title">CSE120 // QUIZ</div>
+        <div class="brand-sub">OOP theory · English questions</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../../index.html">题库</a>
+      <a class="active" href="quiz.html">理论测验</a>
+      <a href="calc.html">计算题</a>
+      <a href="review.html">复习资料</a>
+      <a href="reference.html">标准代码</a>
+      <a href="Week%2014%20Manuscript%20for%20C%20%20%20exam.pdf" target="_blank" rel="noopener">原版 PDF</a>
+    </nav>
+    <div class="top-status"><span class="dot dot-ok"></span><span>Multiple choice</span></div>
+  </header>
+
+  <main class="quiz-shell">
+    <section class="review-hero">
+      <div class="eyebrow">THEORY PRACTICE · 20 QUESTIONS</div>
+      <h1>OOP Theory Quiz</h1>
+      <p>Choose the best answer for each question. The original exam questions are open-ended; this quiz is a quick self-check of the same concepts.</p>
+    </section>
+
+    <div id="quizList"></div>
+
+    <div class="quiz-result">
+      <div>
+        <div class="eyebrow">SCORE</div>
+        <div class="quiz-score" id="quizScore">0 / 20</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-run" id="btnGrade">提交并查看解析</button>
+        <button class="btn btn-ghost" id="btnRetry">重新作答</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const RAW_QUESTIONS = [
+      {
+        q: "What is the main difference between procedural programming and OOP?",
+        options: [
+          "Procedural programming uses functions; OOP organizes data and behavior into objects.",
+          "Procedural programming cannot use functions.",
+          "OOP does not support data types.",
+          "There is no difference."
+        ],
+        answer: 0,
+        explain: "面向过程以函数/步骤为中心；OOP 以对象为中心，把数据和操作封装在一起，并支持封装、继承、多态。"
+      },
+      {
+        q: "What is abstraction in OOP?",
+        options: [
+          "Hiding implementation details and exposing essential behavior.",
+          "Making all data public.",
+          "Deleting unused objects.",
+          "Converting a class into a function."
+        ],
+        answer: 0,
+        explain: "抽象只暴露必要的接口，隐藏内部实现细节。"
+      },
+      {
+        q: "What is encapsulation?",
+        options: [
+          "Bundling data and methods, and controlling access with private/protected/public.",
+          "Creating many objects.",
+          "Inheriting from multiple base classes.",
+          "Overloading the + operator."
+        ],
+        answer: 0,
+        explain: "封装把数据和操作放在类中，并通过访问控制保护数据。"
+      },
+      {
+        q: "What is inheritance?",
+        options: [
+          "A derived class acquires members of a base class.",
+          "A function calls itself.",
+          "An object is copied by value.",
+          "A pointer is converted to void*."
+        ],
+        answer: 0,
+        explain: "继承表示 is-a 关系，派生类获得基类成员并可扩展或重写。"
+      },
+      {
+        q: "What is polymorphism?",
+        options: [
+          "The same interface can have different implementations.",
+          "Every class must have a destructor.",
+          "All data members must be public.",
+          "A program has only one object."
+        ],
+        answer: 0,
+        explain: "多态是同一接口、不同实现；运行时多态依靠 virtual 函数。"
+      },
+      {
+        q: "What is the difference between a class and an object?",
+        options: [
+          "A class is a blueprint; an object is an instance of that class.",
+          "A class is an object with no methods.",
+          "An object is a type; a class is a variable.",
+          "They are exactly the same thing."
+        ],
+        answer: 0,
+        explain: "类是类型/蓝图；对象是具体的实例，拥有自己的数据。"
+      },
+      {
+        q: "Which access specifier allows access only from the class itself and its friends?",
+        options: ["private", "public", "protected", "global"],
+        answer: 0,
+        explain: "private 只允许本类成员和友元访问。"
+      },
+      {
+        q: "In the Clock class, which of the following are data members?",
+        options: [
+          "hour, minute, second",
+          "getHour, getMin, getSec",
+          "Clock, print",
+          "private, public"
+        ],
+        answer: 0,
+        explain: "hour、minute、second 是数据成员；getHour 等是成员函数。"
+      },
+      {
+        q: "What is the error in this code? class Student { private: int ID; } ... s.ID = 1001;",
+        options: [
+          "The class definition needs a semicolon, and ID is private so main cannot access it directly.",
+          "int cannot be a data member.",
+          "main must return void.",
+          "Student cannot be instantiated."
+        ],
+        answer: 0,
+        explain: "类定义末尾要写 };；private 的 ID 不能在 main 中直接赋值，应使用 setter。"
+      },
+      {
+        q: "Which operator is overloaded by Point::operator+(Point P)?",
+        options: ["binary +", "unary -", "operator==", "operator<<"],
+        answer: 0,
+        explain: "operator+ 重载二元加法运算符。"
+      },
+      {
+        q: "Why do we use operator overloading?",
+        options: [
+          "To make user-defined types support natural operator syntax and improve readability.",
+          "To make the program run without a compiler.",
+          "To remove all constructors.",
+          "To make every member public."
+        ],
+        answer: 0,
+        explain: "运算符重载让自定义类型像内置类型一样使用，提高可读性。"
+      },
+      {
+        q: "Which operator CANNOT be overloaded in C++?",
+        options: [":: (scope resolution)", "+", "==", "[]"],
+        answer: 0,
+        explain: "::、.、.*、?:、sizeof 等不能重载。"
+      },
+      {
+        q: "In class Car : Vehicle, what is Vehicle?",
+        options: ["the base class", "the derived class", "a member object", "a namespace"],
+        answer: 0,
+        explain: "Vehicle 是基类，Car 是派生类。"
+      },
+      {
+        q: "What is function overriding?",
+        options: [
+          "A derived class redefines a virtual function of the base class with a compatible signature.",
+          "Two functions have the same name but different parameters in the same class.",
+          "A function is called before main.",
+          "A function is declared static."
+        ],
+        answer: 0,
+        explain: "重写发生在派生类，要求基类函数是 virtual，签名兼容；运行时多态。"
+      },
+      {
+        q: "What is the default inheritance type for class Car : Vehicle?",
+        options: ["private inheritance", "public inheritance", "protected inheritance", "virtual inheritance"],
+        answer: 0,
+        explain: "class 的默认继承是 private；struct 的默认继承才是 public。"
+      },
+      {
+        q: "What does the virtual keyword mean in virtual void draw();?",
+        options: [
+          "The function can be overridden and dispatched at runtime through a base pointer/reference.",
+          "The function cannot be called.",
+          "The function is automatically static.",
+          "The function returns a virtual type."
+        ],
+        answer: 0,
+        explain: "virtual 支持运行时多态，通常通过 vtable 实现。"
+      },
+      {
+        q: "What is the purpose of the override keyword?",
+        options: [
+          "It asks the compiler to check that the function really overrides a base virtual function.",
+          "It makes a function private.",
+          "It allocates memory.",
+          "It creates a new class."
+        ],
+        answer: 0,
+        explain: "override 让编译器检查签名是否真的重写基类虚函数，避免隐藏/写错。"
+      },
+      {
+        q: "What is the purpose of new and delete?",
+        options: [
+          "new dynamically allocates an object and calls its constructor; delete calls the destructor and frees memory.",
+          "new creates a class; delete creates an object.",
+          "They are only used for arrays.",
+          "They replace constructors and destructors."
+        ],
+        answer: 0,
+        explain: "new/delete 管理堆上的动态对象；数组要用 new[]/delete[]。"
+      },
+      {
+        q: "Why should a base class destructor often be virtual?",
+        options: [
+          "So deleting a derived object through a base pointer calls the derived destructor.",
+          "So the destructor can be overloaded.",
+          "So the class cannot be inherited.",
+          "So the destructor returns a value."
+        ],
+        answer: 0,
+        explain: "通过基类指针 delete 派生类对象时，虚析构保证派生类析构函数被调用，避免资源泄漏。"
+      },
+      {
+        q: "Which statement about constructors is correct?",
+        options: [
+          "A constructor has the same name as the class and no return type.",
+          "A constructor must return int.",
+          "A constructor cannot take parameters.",
+          "A class can have only one constructor."
+        ],
+        answer: 0,
+        explain: "构造函数与类同名、无返回类型，可以重载（多个构造函数）。"
+      }
+    ];
+
+    // 轮换选项位置，避免正确答案总是 A
+    const QUESTIONS = RAW_QUESTIONS.map((item, index) => {
+      const shift = index % item.options.length;
+      const options = item.options.slice(shift).concat(item.options.slice(0, shift));
+      const answer = (item.answer - shift + item.options.length) % item.options.length;
+      return { ...item, options, answer };
+    });
+
+    const state = { answers: new Array(QUESTIONS.length).fill(-1), graded: false };
+    const list = document.getElementById('quizList');
+    const scoreEl = document.getElementById('quizScore');
+
+    function render() {
+      list.innerHTML = QUESTIONS.map((item, qi) => `
+        <section class="quiz-card" data-q="${qi}">
+          <div class="quiz-q">${qi + 1}. ${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oi) => `
+              <button class="quiz-option ${state.answers[qi] === oi ? 'selected' : ''}" data-q="${qi}" data-o="${oi}">
+                <span class="quiz-letter">${String.fromCharCode(65 + oi)}</span>
+                <span>${opt}</span>
+              </button>`).join('')}
+          </div>
+          <div class="quiz-explain hidden" id="explain-${qi}"><b>解析：</b>${item.explain}</div>
+        </section>`).join('');
+
+      list.querySelectorAll('.quiz-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.graded) return;
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          state.answers[qi] = oi;
+          render();
+        });
+      });
+
+      if (state.graded) {
+        list.querySelectorAll('.quiz-card').forEach((card) => {
+          const qi = Number(card.dataset.q);
+          const selected = state.answers[qi];
+          card.querySelectorAll('.quiz-option').forEach((btn) => {
+            const oi = Number(btn.dataset.o);
+            if (oi === QUESTIONS[qi].answer) btn.classList.add('correct');
+            if (oi === selected && selected !== QUESTIONS[qi].answer) btn.classList.add('wrong');
+          });
+          const explain = document.getElementById(`explain-${qi}`);
+          if (explain) explain.classList.remove('hidden');
+        });
+      }
+    }
+
+    function grade() {
+      state.graded = true;
+      render();
+      const score = state.answers.reduce((sum, ans, i) => sum + (ans === QUESTIONS[i].answer ? 1 : 0), 0);
+      scoreEl.textContent = `${score} / ${QUESTIONS.length}`;
+      scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('btnGrade').addEventListener('click', grade);
+    document.getElementById('btnRetry').addEventListener('click', () => {
+      state.answers.fill(-1);
+      state.graded = false;
+      scoreEl.textContent = `0 / ${QUESTIONS.length}`;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    render();
+  </script>
+</body>
+</html>

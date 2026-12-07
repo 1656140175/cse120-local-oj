@@ -1,0 +1,388 @@
+{
+  "problems": [
+    {
+      "id": "vehicle",
+      "number": 1,
+      "title": "Vehicle / Car / Motorbike",
+      "difficulty": "中等",
+      "tags": [
+        "继承",
+        "多态",
+        "virtual",
+        "override"
+      ],
+      "source": "Part 2 - 1",
+      "description": "\n<p>实现 <code>Vehicle</code> 基类和 <code>Car</code>、<code>Motorbike</code> 两个派生类。</p>\n<ul>\n<li><b>Vehicle</b>：<code>int registrationNumber</code>、<code>string model</code>、<code>double price</code>；构造函数、虚析构函数、<code>virtual void print() const</code>。</li>\n<li><b>Car</b>：公有继承 Vehicle，增加 <code>string color</code>；构造函数、析构函数、<code>override print()</code>。</li>\n<li><b>Motorbike</b>：公有继承 Vehicle，增加 <code>int engineCapacity</code>；构造函数、析构函数、<code>override print()</code>。</li>\n<li>main 中用基类指针数组创建两辆 Car 和一辆 Motorbike，循环调用 <code>print()</code>，最后用 <code>delete</code> 释放。</li>\n</ul>\n<p><b>固定数据：</b>Car(1001, \"Toyota Camry\", 210000, \"White\")、Car(1002, \"BMW X5\", 680000, \"Black\")、Motorbike(2001, \"Honda CBR\", 78000, 600)。</p>\n",
+      "input": "无输入（main 中使用固定数据）。",
+      "output": "按参考格式输出三辆车的信息，每条之间输出 28 个短横线。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Vehicle、Car、Motorbike 三个类，并在 main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/task1_vehicle.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1 · 固定数据",
+          "stdin": "",
+          "points": 100,
+          "expected": "--- Vehicle information ---\nRegistration: 1001, Model: Toyota Camry, Price: 210000 RMB\nCar color: White\n----------------------------\nRegistration: 1002, Model: BMW X5, Price: 680000 RMB\nCar color: Black\n----------------------------\nRegistration: 2001, Model: Honda CBR, Price: 78000 RMB\nEngine capacity: 600cc\n----------------------------\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Write a C++ program to implement inheritance and polymorphism using the following classes: <code>Vehicle</code>, <code>Car</code>, and <code>Motorbike</code>.</p>\n<ul>\n<li>Implement a base class <b>Vehicle</b> with the following: <code>int registration number</code>, a data member <code>model</code> of type <code>string</code>, and <code>double price</code>. Implement a constructor to initialize the data members, a destructor, and a virtual member function <code>print()</code>.</li>\n<li>Implement derived class <b>Car</b> that inherits class Vehicle. The additional data member is <code>color</code> of type <code>string</code>. For class Car include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>Implement derived class <b>Motorbike</b> that inherits class Vehicle. The additional data member is <code>engineCapacity</code> of type <code>int</code>. For class Motorbike include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>In <code>main()</code>: create two objects of class Car and one object of class Motorbike. Call the <code>print()</code> function. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Car(1001, \"Toyota Camry\", 210000, \"White\"), Car(1002, \"BMW X5\", 680000, \"Black\"), Motorbike(2001, \"Honda CBR\", 78000, 600).</p>\n",
+      "inputEn": "No input. The fixed data is created in <code>main()</code>.",
+      "outputEn": "Print the information of the three vehicles, separated by a line of 28 hyphens.",
+      "score": 100
+    },
+    {
+      "id": "airline",
+      "number": 2,
+      "title": "Airline Reservation",
+      "difficulty": "中等",
+      "tags": [
+        "类设计",
+        "封装",
+        "vector",
+        "对象指针"
+      ],
+      "source": "Part 2 - 2",
+      "description": "\n<p>实现机票预订系统。</p>\n<ul>\n<li><b>Passenger</b>：护照号 <code>passportNumber</code>、姓名 <code>name</code>；构造函数、析构函数、setter/getter、<code>print()</code>。</li>\n<li><b>Flight</b>：航班号、目的地、票价，以及已登记乘客集合；构造函数、析构函数、<code>purchaseTicket(Passenger*)</code>、<code>print()</code>。</li>\n<li>Flight 只保存乘客指针，不拥有 Passenger 对象；main 负责 delete 乘客。</li>\n</ul>\n<p><b>固定数据：</b>Alice(E12345678)、Bob(E87654321)、Carol(E13572468)；航班 CA1234，北京，1250 RMB。三名乘客都购买机票。</p>\n",
+      "input": "无输入（main 中使用固定数据）。",
+      "output": "先输出三行购票信息，再输出航班信息和乘客列表。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Passenger 和 Flight 类，并在 main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/task2_airline.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1 · 固定数据",
+          "stdin": "",
+          "points": 100,
+          "expected": "Alice purchased a ticket for flight CA1234\nBob purchased a ticket for flight CA1234\nCarol purchased a ticket for flight CA1234\n\nFlight information\nFlight number: CA1234\nDestination: Beijing\nTicket price: 1250 RMB\nRegistered passengers:\nPassenger: Alice (passport: E12345678)\nPassenger: Bob (passport: E87654321)\nPassenger: Carol (passport: E13572468)\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Write a C++ program to implement an airline ticket reservation system using the following classes: class <b>Passenger</b> and class <b>Flight</b>.</p>\n<ul>\n<li>Class <b>Passenger</b> has a passport number and name. Implement a constructor, setters and getter methods for accessing passenger information, and a destructor.</li>\n<li>Class <b>Flight</b> has a flight number, destination, and ticket price. Implement a method for purchasing a ticket for a passenger. Implement a constructor, a destructor, and a method for displaying flight information and all registered passengers.</li>\n<li>In <code>main()</code>: create a few objects of class Passenger and one object of class Flight. Add several passengers to the flight. Call the <code>print()</code> function to show passengers on a flight and information about the flight. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Alice (E12345678), Bob (E87654321), Carol (E13572468); flight CA1234 to Beijing, ticket price 1250 RMB.</p>\n",
+      "inputEn": "No input. The fixed data is created in <code>main()</code>.",
+      "outputEn": "Print the ticket purchases, then the flight information and all registered passengers.",
+      "score": 100
+    },
+    {
+      "id": "hotel",
+      "number": 3,
+      "title": "Hotel Reservation",
+      "difficulty": "中等",
+      "tags": [
+        "对象组合",
+        "指针",
+        "const",
+        "封装"
+      ],
+      "source": "Part 2 - 3",
+      "description": "\n<p>实现酒店预订系统。</p>\n<ul>\n<li><b>Room</b>：房间号、每晚价格；构造函数、析构函数、setter/getter；输出格式 <code>Room 808 - 888 RMB</code>。</li>\n<li><b>Reservation</b>：引用一个已经存在的 Room 对象，保存入住晚数；可以修改晚数；<code>calculateTotal()</code> 返回晚数 × 当前房价；<code>print()</code> 输出 <code>房间号 晚数 - 总价 RMB</code>。</li>\n<li>Reservation 不创建也不销毁 Room。</li>\n</ul>\n<p><b>固定数据：</b>Room(808, 888)、Room(1206, 1288)、Room(502, 588)；预订 808 号房 3 晚；之后把 808 房价改为 999，并把晚数改为 5。</p>\n",
+      "input": "无输入（main 中使用固定数据）。",
+      "output": "输出三个房间、初始总价、修改后的预订信息。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Room 和 Reservation 类，并在 main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/task3_hotel.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1 · 固定数据",
+          "stdin": "",
+          "points": 100,
+          "expected": "Room 808 - 888 RMB\nRoom 1206 - 1288 RMB\nRoom 502 - 588 RMB\nInitial total: 2664 RMB\nAfter changing price and nights:\n808 5 - 4995 RMB\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Write a C++ program for managing hotel reservations using the following classes: class <b>Room</b> and class <b>Reservation</b>.</p>\n<ul>\n<li>Class <b>Room</b> has a room number and a price per night, which are specified when the room is created and can be retrieved. It is possible to change the price per night. A room is displayed in the following format: <code>Room 808 - 888 RMB</code>. Implement a constructor, setters and getter methods for accessing room information, and a destructor.</li>\n<li>Class <b>Reservation</b> refers to an existing Room object and contains the number of nights, which is specified when the reservation is created. It is possible to change the number of nights. A reservation provides functionality for calculating the total accommodation cost (as the product of the number of nights and the current room price) and displaying reservation information (in the format <code>room_ number_of_nights - total_price RMB</code>). A reservation does not create a room; instead, it uses an already existing room object and is not responsible for destroying it.</li>\n<li>In <code>main()</code>: create a few objects of class Room and one object of class Reservation. Then, the total accommodation cost is displayed. Next, change the room's price per night and the reservation's number of nights, and call the <code>print()</code> function to show the reservation. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Room(808, 888), Room(1206, 1288), Room(502, 588); reservation for room 808 for 3 nights; then change the price to 999 and the number of nights to 5.</p>\n",
+      "inputEn": "No input. The fixed data is created in <code>main()</code>.",
+      "outputEn": "Print the three rooms, the initial total, and the updated reservation information.",
+      "score": 100
+    },
+    {
+      "id": "library",
+      "number": 4,
+      "title": "Library Management",
+      "difficulty": "较难",
+      "tags": [
+        "所有权",
+        "vector",
+        "动态内存",
+        "输入输出"
+      ],
+      "source": "Part 2 - 4",
+      "description": "\n<p>实现图书馆管理系统。</p>\n<ul>\n<li><b>Book</b>：ID、书名、出版年份、可借数量；构造函数、析构函数、getter；<code>setAvailableCopies()</code> 不允许负数；输出格式 <code>书名: 年份 (available: 5)</code>。</li>\n<li><b>Library</b>：名称、地址、联系电话、藏书集合；构造函数、析构函数、<code>addBook()</code>、<code>removeBook()</code>、<code>print()</code>。</li>\n<li>Library 拥有加入的 Book，析构函数和 removeBook 负责 delete，避免内存泄漏。</li>\n</ul>\n<p><b>固定数据：</b>4 本书，ID 1~4。程序询问要删除的书号，输入 0 结束。</p>\n",
+      "input": "若干书号，每行一个；输入 0 结束。样例输入：2、4、0。",
+      "output": "先输出删除前的馆藏，再输出删除后的馆藏。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Book 和 Library 类，并在 main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/task4_library.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1 · 删除 2、4",
+          "stdin": "2\n4\n0\n",
+          "points": 25,
+          "expected": "Before removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nEffective C++: 2005 (available: 3)\nClean Code: 2008 (available: 4)\nThe C++ Programming Language: 2013 (available: 2)\n\nEnter book IDs to remove (0 to finish): \nBook 2 removed.\nBook 4 removed.\n\nAfter removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nClean Code: 2008 (available: 4)\n"
+        },
+        {
+          "name": "测试点 #2 · 删除 1",
+          "stdin": "1\n0\n",
+          "points": 25,
+          "expected": "Before removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nEffective C++: 2005 (available: 3)\nClean Code: 2008 (available: 4)\nThe C++ Programming Language: 2013 (available: 2)\n\nEnter book IDs to remove (0 to finish): \nBook 1 removed.\n\nAfter removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nEffective C++: 2005 (available: 3)\nClean Code: 2008 (available: 4)\nThe C++ Programming Language: 2013 (available: 2)\n"
+        },
+        {
+          "name": "测试点 #3 · 删除 3",
+          "stdin": "3\n0\n",
+          "points": 25,
+          "expected": "Before removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nEffective C++: 2005 (available: 3)\nClean Code: 2008 (available: 4)\nThe C++ Programming Language: 2013 (available: 2)\n\nEnter book IDs to remove (0 to finish): \nBook 3 removed.\n\nAfter removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nEffective C++: 2005 (available: 3)\nThe C++ Programming Language: 2013 (available: 2)\n"
+        },
+        {
+          "name": "测试点 #4 · 不删除",
+          "stdin": "0\n",
+          "points": 25,
+          "expected": "Before removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nEffective C++: 2005 (available: 3)\nClean Code: 2008 (available: 4)\nThe C++ Programming Language: 2013 (available: 2)\n\nEnter book IDs to remove (0 to finish): \n\nAfter removal:\n\nLibrary: City Library\nAddress: No. 1 Reading Road\nContact: 010-12345678\nBooks:\nC++ Primer: 2013 (available: 5)\nEffective C++: 2005 (available: 3)\nClean Code: 2008 (available: 4)\nThe C++ Programming Language: 2013 (available: 2)\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Write a C++ program for managing a library using the following classes: class <b>Book</b> and class <b>Library</b>.</p>\n<ul>\n<li>Class <b>Book</b> has an ID, a title, the year of publication, and the number of available copies, which are specified when the book is created and can be retrieved. It is possible to change the number of available copies, provided that this number cannot be negative. A book is displayed in the following format: <code>Name_of_the_book: year_of_publication (available: 5)</code>.</li>\n<li>Class <b>Library</b> has a name, address, contact number, and a collection of books. Implement a constructor to initialize its data members, a destructor, a <code>print()</code> function, and methods for adding and removing books from the library.</li>\n<li>In <code>main()</code>: create a few objects of class Book and one object of class Library. Add books to the library. Ask the user which books should be deleted from the library. Delete books and update the selection of books in the library, call the <code>print()</code> function to show the current available books in the library. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> four books with IDs 1-4. The program reads book IDs to remove; input 0 ends the input.</p>\n",
+      "inputEn": "Several book IDs, one per line. Enter 0 to finish. Sample input: 2, 4, 0.",
+      "outputEn": "Print the collection before removal, then the collection after removal.",
+      "score": 100
+    },
+    {
+      "id": "clock",
+      "number": 5,
+      "title": "Clock Class",
+      "difficulty": "简单",
+      "tags": [
+        "类",
+        "构造函数",
+        "getter",
+        "格式化输出"
+      ],
+      "source": "理论题 8 / 10 改编",
+      "description": "\n<p>实现 <code>Clock</code> 类，包含 private 数据成员 <code>hour</code>、<code>minute</code>、<code>second</code>，以及构造函数、getter 和 <code>print()</code>。从标准输入读取三个整数 <code>h m s</code>，输出 <code>HH:MM:SS</code>，再输出 <code>h:m:s</code>。</p>\n",
+      "input": "一行三个整数：h m s。",
+      "output": "第一行 HH:MM:SS（补零），第二行 h:m:s。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Clock 类（hour/minute/second、构造函数、getter、print）\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/extra_clock.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1",
+          "stdin": "9 5 7\n",
+          "points": 34,
+          "expected": "09:05:07\n9:5:7\n"
+        },
+        {
+          "name": "测试点 #2",
+          "stdin": "23 59 59\n",
+          "points": 33,
+          "expected": "23:59:59\n23:59:59\n"
+        },
+        {
+          "name": "测试点 #3",
+          "stdin": "0 0 0\n",
+          "points": 33,
+          "expected": "00:00:00\n0:0:0\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Implement a class <code>Clock</code> with private data members <code>hour</code>, <code>minute</code>, and <code>second</code>, plus a constructor, getters, and <code>print()</code>. Read three integers <code>h m s</code> from standard input; print <code>HH:MM:SS</code>, then print <code>h:m:s</code>.</p>\n",
+      "inputEn": "One line with three integers: h m s.",
+      "outputEn": "First line HH:MM:SS with leading zeros; second line h:m:s.",
+      "score": 100
+    },
+    {
+      "id": "point",
+      "number": 6,
+      "title": "Point Operator+",
+      "difficulty": "简单",
+      "tags": [
+        "运算符重载",
+        "operator+"
+      ],
+      "source": "理论题 12 / 13 改编",
+      "description": "\n<p>实现 <code>Point</code> 类并重载二元运算符 <code>+</code>。从标准输入读取 <code>x1 y1 x2 y2</code>，输出两个点相加后的坐标 <code>(x, y)</code>。</p>\n",
+      "input": "一行四个整数：x1 y1 x2 y2。",
+      "output": "相加后的点，格式 (x, y)。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Point 类和 operator+，main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/extra_point.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1",
+          "stdin": "1 2 3 4\n",
+          "points": 34,
+          "expected": "(4, 6)\n"
+        },
+        {
+          "name": "测试点 #2",
+          "stdin": "0 0 0 0\n",
+          "points": 33,
+          "expected": "(0, 0)\n"
+        },
+        {
+          "name": "测试点 #3",
+          "stdin": "-1 5 2 -3\n",
+          "points": 33,
+          "expected": "(1, 2)\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Implement class <code>Point</code> and overload the binary operator <code>+</code>. Read <code>x1 y1 x2 y2</code> from standard input and print the sum as <code>(x, y)</code>.</p>\n",
+      "inputEn": "One line with four integers: x1 y1 x2 y2.",
+      "outputEn": "The sum point in the form (x, y).",
+      "score": 100
+    },
+    {
+      "id": "login",
+      "number": 7,
+      "title": "Login Class",
+      "difficulty": "简单",
+      "tags": [
+        "构造函数",
+        "析构函数",
+        "getter/setter"
+      ],
+      "source": "理论题 10 改编",
+      "description": "\n<p>实现 <code>Login</code> 类（构造函数、析构函数、getter/setter）。从标准输入读取 <code>username password newPassword</code>，先输出原用户名和密码，修改密码后再输出一次。</p>\n",
+      "input": "一行：username password newPassword。",
+      "output": "两行：修改前和修改后的 username password。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Login 类（构造函数、析构函数、getter/setter、print）\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/extra_login.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1",
+          "stdin": "alice 1234 5678\n",
+          "points": 34,
+          "expected": "alice 1234\nalice 5678\n"
+        },
+        {
+          "name": "测试点 #2",
+          "stdin": "bob 999 111\n",
+          "points": 33,
+          "expected": "bob 999\nbob 111\n"
+        },
+        {
+          "name": "测试点 #3",
+          "stdin": "carol 42 42\n",
+          "points": 33,
+          "expected": "carol 42\ncarol 42\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Implement class <code>Login</code> (constructor, destructor, getters/setters). Read <code>username password newPassword</code> from standard input; print the original username and password, then change the password and print again.</p>\n",
+      "inputEn": "One line: username password newPassword.",
+      "outputEn": "Two lines: username password before and after the change.",
+      "score": 100
+    },
+    {
+      "id": "fruit",
+      "number": 8,
+      "title": "Fruit / Lemon / Apple",
+      "difficulty": "中等",
+      "tags": [
+        "继承",
+        "虚函数",
+        "运算符重载"
+      ],
+      "source": "理论题 20 改编",
+      "description": "\n<p>实现 <code>Fruit</code>、<code>Lemon</code>、<code>Apple</code> 继承体系，并为 Lemon 重载 <code>+</code>。从标准输入读取 <code>name price weight1 weight2</code>，创建两个 Lemon 和一个固定 Apple，输出它们及两个柠檬相加后的结果。</p>\n",
+      "input": "一行：name price weight1 weight2。",
+      "output": "两个柠檬、一个苹果、以及重量相加后的柠檬。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Fruit、Lemon、Apple 类及 Lemon 的 operator+\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/extra_fruit.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1",
+          "stdin": "Lemon 5.5 0.2 0.3\n",
+          "points": 34,
+          "expected": "Lemon - 5.5 RMB\nLemon weight: 0.2 kg\nLemon - 5.5 RMB\nLemon weight: 0.3 kg\nApple - 3.2 RMB\nApple colour: Red\nSum of two lemons:\nLemon - 5.5 RMB\nLemon weight: 0.5 kg\n"
+        },
+        {
+          "name": "测试点 #2",
+          "stdin": "Lemon 4 1.5 2.5\n",
+          "points": 33,
+          "expected": "Lemon - 4 RMB\nLemon weight: 1.5 kg\nLemon - 4 RMB\nLemon weight: 2.5 kg\nApple - 3.2 RMB\nApple colour: Red\nSum of two lemons:\nLemon - 4 RMB\nLemon weight: 4 kg\n"
+        },
+        {
+          "name": "测试点 #3",
+          "stdin": "Lime 2 0.1 0.1\n",
+          "points": 33,
+          "expected": "Lime - 2 RMB\nLemon weight: 0.1 kg\nLime - 2 RMB\nLemon weight: 0.1 kg\nApple - 3.2 RMB\nApple colour: Red\nSum of two lemons:\nLime - 2 RMB\nLemon weight: 0.2 kg\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Implement <code>Fruit</code>, <code>Lemon</code>, and <code>Apple</code>, and overload <code>+</code> for Lemon. Read <code>name price weight1 weight2</code> from standard input; create two Lemons and one fixed Apple, then print them and the sum of the two Lemons.</p>\n",
+      "inputEn": "One line: name price weight1 weight2.",
+      "outputEn": "The two lemons, the apple, and the combined lemon.",
+      "score": 100
+    },
+    {
+      "id": "dynamic",
+      "number": 9,
+      "title": "new / delete Integer",
+      "difficulty": "简单",
+      "tags": [
+        "动态内存",
+        "new",
+        "delete"
+      ],
+      "source": "理论题 21 / 22",
+      "description": "\n<p>从标准输入读取一个整数，用 <code>new</code> 动态分配一个 <code>int</code> 保存它，输出该值，再用 <code>delete</code> 释放。</p>\n",
+      "input": "一个整数。",
+      "output": "该整数。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 使用 new 分配一个 int，赋值为 100，输出后 delete\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/extra_dynamic.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1",
+          "stdin": "100\n",
+          "points": 34,
+          "expected": "100\n"
+        },
+        {
+          "name": "测试点 #2",
+          "stdin": "-5\n",
+          "points": 33,
+          "expected": "-5\n"
+        },
+        {
+          "name": "测试点 #3",
+          "stdin": "0\n",
+          "points": 33,
+          "expected": "0\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Read one integer from standard input, use <code>new</code> to dynamically allocate an <code>int</code> holding it, print the value, and release the memory with <code>delete</code>.</p>\n",
+      "inputEn": "One integer.",
+      "outputEn": "The integer.",
+      "score": 100
+    },
+    {
+      "id": "student",
+      "number": 10,
+      "title": "Student Encapsulation",
+      "difficulty": "简单",
+      "tags": [
+        "封装",
+        "private",
+        "setter/getter"
+      ],
+      "source": "理论题 9 改编",
+      "description": "\n<p>修复 <code>Student</code> 的封装错误：ID 保持 private，提供 public 的 setID/getID。从标准输入读取一个 ID，设置并输出。</p>\n",
+      "input": "一个整数 ID。",
+      "output": "该 ID。",
+      "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 修复 Student 类，提供 setID/getID，保持 ID 为 private\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
+      "reference": "code/extra_student.cpp",
+      "tests": [
+        {
+          "name": "测试点 #1",
+          "stdin": "1001\n",
+          "points": 34,
+          "expected": "1001\n"
+        },
+        {
+          "name": "测试点 #2",
+          "stdin": "42\n",
+          "points": 33,
+          "expected": "42\n"
+        },
+        {
+          "name": "测试点 #3",
+          "stdin": "0\n",
+          "points": 33,
+          "expected": "0\n"
+        }
+      ],
+      "descriptionEn": "\n<p>Fix the encapsulation error in <code>Student</code>: keep ID private and provide public setID/getID. Read one ID from standard input, set it, and print it.</p>\n",
+      "inputEn": "One integer ID.",
+      "outputEn": "The ID.",
+      "score": 100
+    }
+  ]
+}

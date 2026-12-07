@@ -1,0 +1,79 @@
+# -*- coding: utf-8 -*-
+"""生成 reference.html：把所有标准代码（含中文注释）嵌入一个 HTML。"""
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAM = ROOT / "exams" / "Week 14 Manuscript for C exam"
+CODE = EXAM / "code"
+OUT = EXAM / "reference.html"
+
+FILES = [
+    ("Task 1 · Vehicle / Car / Motorbike", "task1_vehicle.cpp", "继承、多态、virtual、override、虚析构、new/delete"),
+    ("Task 2 · Passenger / Flight", "task2_airline.cpp", "类设计、封装、getter/setter、对象指针、vector"),
+    ("Task 3 · Room / Reservation", "task3_hotel.cpp", "对象组合、引用已有对象、const 成员函数、动态内存"),
+    ("Task 4 · Book / Library", "task4_library.cpp", "所有权、vector、动态内存、输入输出"),
+    ("Extra · Clock", "extra_clock.cpp", "构造函数、getter、格式化输出"),
+    ("Extra · Point operator+", "extra_point.cpp", "运算符重载"),
+    ("Extra · Login", "extra_login.cpp", "构造函数、析构函数、getter/setter"),
+    ("Extra · Fruit / Lemon / Apple", "extra_fruit.cpp", "继承、虚函数、运算符重载"),
+    ("Extra · new / delete", "extra_dynamic.cpp", "动态内存"),
+    ("Extra · Student encapsulation", "extra_student.cpp", "封装、private、setter/getter"),
+]
+
+sections = []
+toc = []
+for i, (title, filename, tags) in enumerate(FILES, 1):
+    code = (CODE / filename).read_text(encoding="utf-8")
+    toc.append(f'<a href="#code-{i}">{i:02d} · {escape(title)}</a>')
+    sections.append(f"""
+<section class="review-section" id="code-{i}">
+  <h2>{i:02d} · {escape(title)}</h2>
+  <p style="color:var(--muted);margin-top:-6px;">{escape(tags)}</p>
+  <details open>
+    <summary class="qa-q"><span class="qa-num">CODE</span><span>{escape(filename)} · 点击折叠/展开</span></summary>
+    <pre>{escape(code)}</pre>
+  </details>
+</section>""")
+
+html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSE120 OOP · Standard Code Reference</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body class="review-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">C++</div>
+      <div>
+        <div class="brand-title">CSE120 // CODE</div>
+        <div class="brand-sub">Standard reference · 中文注释</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="../../index.html">题库</a>
+      <a href="quiz.html">理论测验</a>
+      <a href="calc.html">计算题</a>
+      <a href="review.html">复习资料</a>
+      <a class="active" href="reference.html">标准代码</a>
+    </nav>
+    <div class="top-status"><span class="dot dot-ok"></span><span>Reference solutions</span></div>
+  </header>
+
+  <main class="review-shell">
+    <section class="review-hero">
+      <div class="eyebrow">STANDARD CODE REFERENCE</div>
+      <h1>标准代码参考</h1>
+      <p>以下代码覆盖 Part 2 的四道编程题和六道额外练习，均带中文注释。建议先自己写，再对照参考；考试时注意类定义末尾的分号、private 访问、虚析构和对象所有权。</p>
+      <div class="review-toc">{''.join(toc)}</div>
+    </section>
+    {''.join(sections)}
+  </main>
+</body>
+</html>
+"""
+OUT.write_text(html, encoding="utf-8")
+print(f"Wrote {OUT}")
