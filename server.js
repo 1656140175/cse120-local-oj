@@ -289,10 +289,19 @@ async function judge({ code, taskId, language }) {
     const expected = normalizeOutput(test.expected);
     const actual = normalizeOutput(run.stdout);
 
+    let matched = actual === expected;
+    if (test.mode === 'tokens' && Array.isArray(test.tokens)) {
+      const haystack = actual.toLowerCase().replace(/\s+/g, ' ');
+      matched = test.tokens.every((token) => {
+        const needle = String(token).toLowerCase().replace(/\s+/g, ' ');
+        return haystack.includes(needle);
+      });
+    }
+
     let verdict = 'AC';
     if (run.timedOut) verdict = 'TLE';
     else if (run.code !== 0) verdict = 'RE';
-    else if (actual !== expected) verdict = 'WA';
+    else if (!matched) verdict = 'WA';
 
     if (verdict !== 'AC' && !firstFailure) firstFailure = verdict;
     const earned = verdict === 'AC' ? Math.round(points) : 0;

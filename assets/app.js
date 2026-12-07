@@ -13,7 +13,8 @@
     lastCompileOutput: '',
     lastResultHtml: '',
     language: 'cpp',
-    examBase: '/exam-files/'
+    examBase: '/exam-files/',
+    resizerReady: false
   };
 
   const $ = (selector) => document.querySelector(selector);
@@ -36,6 +37,7 @@
     stdinInput: $('#stdinInput'),
     stdinPanel: $('#stdinPanel'),
     consoleBody: $('#consoleBody'),
+    consoleResizer: $('#consoleResizer'),
     runStats: $('#runStats'),
     saveState: $('#saveState'),
     compilerDot: $('#compilerDot'),
@@ -99,6 +101,32 @@
   function truncate(text, max = 1600) {
     const s = String(text == null ? '' : text);
     return s.length > max ? s.slice(0, max) + '\n…（已截断）' : s;
+  }
+
+  function normalizeLines(text) {
+    return String(text == null ? '' : text)
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .split('\n')
+      .map((line) => line.replace(/[ \t]+$/g, ''));
+  }
+
+  function firstDiff(expected, actual) {
+    const e = normalizeLines(expected);
+    const a = normalizeLines(actual);
+    const max = Math.max(e.length, a.length);
+    for (let i = 0; i < max; i += 1) {
+      const left = e[i] == null ? '' : e[i];
+      const right = a[i] == null ? '' : a[i];
+      if (left !== right) {
+        return {
+          line: i + 1,
+          expected: left || '（没有这一行）',
+          actual: right || '（没有这一行）'
+        };
+      }
+    }
+    return null;
   }
 
   function currentProblem() {
@@ -177,7 +205,7 @@
       <div class="io-block"><b>OUTPUT (EN)</b><div>${problem.outputEn || problem.output || 'See the required format.'}</div></div>
       <div class="io-block"><b>输入（中文）</b><div>${problem.input || '无'}</div></div>
       <div class="io-block"><b>输出（中文）</b><div>${problem.output || '按题目要求输出'}</div></div>
-      <div class="io-block"><b>提示</b><div>提交后会用多组测试数据自动评测；输出行末空格和文末空行会被忽略。</div></div>`;
+      <div class="io-block"><b>提示</b><div>提交后会用多组测试数据自动评测；评测逐行比较，输出行末空格和文末空行会被忽略，其他字符（包括标签、大小写和空格）需与样例输出一致。</div></div>`;
     const tests = (problem.tests || []).slice(0, 1);
     els.statementSamples.innerHTML = tests.map((t, i) => `
       <h3>样例 ${i + 1}</h3>
@@ -210,6 +238,10 @@
 
     els.emptyState.classList.add('hidden');
     els.problemView.classList.remove('hidden');
+    if (!state.resizerReady) {
+      initConsoleResizer();
+      state.resizerReady = true;
+    }
     els.problemKicker.textContent = `PROBLEM ${String(problem.number).padStart(2, '0')}`;
     els.problemTitle.textContent = problem.title;
     renderProblemMeta(problem);
@@ -401,8 +433,16 @@
     els.runStats.textContent = `${res.score}/${res.maxScore} 分 · ${res.elapsedMs} ms`;
     state.lastCompileOutput = res.compileOutput || '';
     const rows = (res.tests || []).map((t) => {
+      const diff = t.verdict === 'WA' ? firstDiff(t.expected, t.actual) : null;
+      const diffHtml = diff ? `
+        <div class="diff-hint">
+          <b>首个不同：第 ${diff.line} 行</b><br>
+          期望：<code>${escapeHtml(truncate(diff.expected, 240))}</code><br>
+          你的：<code>${escapeHtml(truncate(diff.actual, 240))}</code>
+        </div>` : '';
       const body = t.verdict === 'AC' ? '' : `
         <div class="test-body">
+          ${diffHtml}
           ${t.stdin ? `<div class="test-cols"><div><label>STDIN</label><pre>${escapeHtml(t.stdin)}</pre></div><div></div></div>` : ''}
           <div class="test-cols">
             <div><label>EXPECTED</label><pre>${escapeHtml(truncate(t.expected, 2200))}</pre></div>
@@ -485,6 +525,63 @@
       els.compilerDot.className = 'dot dot-bad';
       els.compilerText.textContent = '请用 start.bat 启动';
     }
+  }
+
+  function initConsoleResizer() {
+    const HEIGHT_KEY = 'cse120_console_height';
+    let dragging = false;
+    let startY = 0;
+    let startHeight = 240;
+
+    function paneMaxHeight() {
+      const pane = document.querySelector('.code-pane');
+      return Math.max(140, (pane ? pane.clientHeight : 700) - 190);
+    }
+
+    function setConsoleHeight(height, persist = false) {
+      const clamped = Math.max(110, Math.min(Math.round(height), paneMaxHeight()));
+      els.consoleBody.style.height = `${clamped}px`;
+      if (persist) {
+        try { localStorage.setItem(HEIGHT_KEY, String(clamped)); } catch (_) {}
+      }
+    }
+
+    try {
+      const saved = Number(localStorage.getItem(HEIGHT_KEY));
+      if (saved > 0) setConsoleHeight(saved);
+    } catch (_) {}
+
+    els.consoleResizer.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      dragging = true;
+      startY = event.clientY;
+      startHeight = els.consoleBody.getBoundingClientRect().height;
+      els.consoleResizer.classList.add('dragging');
+      document.body.classList.add('resizing-console');
+      els.consoleResizer.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    els.consoleResizer.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const delta = startY - event.clientY;
+      setConsoleHeight(startHeight + delta);
+    });
+
+    function stopDragging(event) {
+      if (!dragging) return;
+      dragging = false;
+      els.consoleResizer.classList.remove('dragging');
+      document.body.classList.remove('resizing-console');
+      setConsoleHeight(els.consoleBody.getBoundingClientRect().height, true);
+      try { els.consoleResizer.releasePointerCapture(event.pointerId); } catch (_) {}
+    }
+
+    els.consoleResizer.addEventListener('pointerup', stopDragging);
+    els.consoleResizer.addEventListener('pointercancel', stopDragging);
+    window.addEventListener('resize', () => {
+      setConsoleHeight(els.consoleBody.getBoundingClientRect().height, true);
+    });
   }
 
   function bindEvents() {

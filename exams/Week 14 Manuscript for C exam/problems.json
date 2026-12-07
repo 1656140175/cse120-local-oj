@@ -12,7 +12,7 @@
         "override"
       ],
       "source": "Part 2 - 1",
-      "description": "\n<p>实现 <code>Vehicle</code> 基类和 <code>Car</code>、<code>Motorbike</code> 两个派生类。</p>\n<ul>\n<li><b>Vehicle</b>：<code>int registrationNumber</code>、<code>string model</code>、<code>double price</code>；构造函数、虚析构函数、<code>virtual void print() const</code>。</li>\n<li><b>Car</b>：公有继承 Vehicle，增加 <code>string color</code>；构造函数、析构函数、<code>override print()</code>。</li>\n<li><b>Motorbike</b>：公有继承 Vehicle，增加 <code>int engineCapacity</code>；构造函数、析构函数、<code>override print()</code>。</li>\n<li>main 中用基类指针数组创建两辆 Car 和一辆 Motorbike，循环调用 <code>print()</code>，最后用 <code>delete</code> 释放。</li>\n</ul>\n<p><b>固定数据：</b>Car(1001, \"Toyota Camry\", 210000, \"White\")、Car(1002, \"BMW X5\", 680000, \"Black\")、Motorbike(2001, \"Honda CBR\", 78000, 600)。</p>\n",
+      "description": "\n<p>实现 <code>Vehicle</code> 基类和 <code>Car</code>、<code>Motorbike</code> 两个派生类。</p>\n<ul>\n<li><b>Vehicle</b>：<code>int registrationNumber</code>、<code>string model</code>、<code>double price</code>；构造函数、虚析构函数、<code>virtual void print() const</code>。</li>\n<li><b>Car</b>：公有继承 Vehicle，增加 <code>string color</code>；构造函数、析构函数、<code>override print()</code>。</li>\n<li><b>Motorbike</b>：公有继承 Vehicle，增加 <code>int engineCapacity</code>；构造函数、析构函数、<code>override print()</code>。</li>\n<li>main 中用基类指针数组创建两辆 Car 和一辆 Motorbike，循环调用 <code>print()</code>，最后用 <code>delete</code> 释放。</li>\n</ul>\n<p><b>固定数据：</b>Car(1001, \"Toyota Camry\", 210000, \"White\")、Car(1002, \"BMW X5\", 680000, \"Black\")、Motorbike(2001, \"Honda CBR\", 78000, 600)。</p>\n<p><b>评测方式：</b>本题不强制固定标签文字；只要三辆车的编号、型号、价格、颜色/排量都正确输出即可。",
       "input": "无输入（main 中使用固定数据）。",
       "output": "按参考格式输出三辆车的信息，每条之间输出 28 个短横线。",
       "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Vehicle、Car、Motorbike 三个类，并在 main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
@@ -22,10 +22,25 @@
           "name": "测试点 #1 · 固定数据",
           "stdin": "",
           "points": 100,
-          "expected": "--- Vehicle information ---\nRegistration: 1001, Model: Toyota Camry, Price: 210000 RMB\nCar color: White\n----------------------------\nRegistration: 1002, Model: BMW X5, Price: 680000 RMB\nCar color: Black\n----------------------------\nRegistration: 2001, Model: Honda CBR, Price: 78000 RMB\nEngine capacity: 600cc\n----------------------------\n"
+          "expected": "--- Vehicle information ---\nRegistration: 1001, Model: Toyota Camry, Price: 210000 RMB\nCar color: White\n----------------------------\nRegistration: 1002, Model: BMW X5, Price: 680000 RMB\nCar color: Black\n----------------------------\nRegistration: 2001, Model: Honda CBR, Price: 78000 RMB\nEngine capacity: 600cc\n----------------------------\n",
+          "mode": "tokens",
+          "tokens": [
+            "1001",
+            "Toyota Camry",
+            "210000",
+            "White",
+            "1002",
+            "BMW X5",
+            "680000",
+            "Black",
+            "2001",
+            "Honda CBR",
+            "78000",
+            "600"
+          ]
         }
       ],
-      "descriptionEn": "\n<p>Write a C++ program to implement inheritance and polymorphism using the following classes: <code>Vehicle</code>, <code>Car</code>, and <code>Motorbike</code>.</p>\n<ul>\n<li>Implement a base class <b>Vehicle</b> with the following: <code>int registration number</code>, a data member <code>model</code> of type <code>string</code>, and <code>double price</code>. Implement a constructor to initialize the data members, a destructor, and a virtual member function <code>print()</code>.</li>\n<li>Implement derived class <b>Car</b> that inherits class Vehicle. The additional data member is <code>color</code> of type <code>string</code>. For class Car include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>Implement derived class <b>Motorbike</b> that inherits class Vehicle. The additional data member is <code>engineCapacity</code> of type <code>int</code>. For class Motorbike include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>In <code>main()</code>: create two objects of class Car and one object of class Motorbike. Call the <code>print()</code> function. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Car(1001, \"Toyota Camry\", 210000, \"White\"), Car(1002, \"BMW X5\", 680000, \"Black\"), Motorbike(2001, \"Honda CBR\", 78000, 600).</p>\n",
+      "descriptionEn": "\n<p>Write a C++ program to implement inheritance and polymorphism using the following classes: <code>Vehicle</code>, <code>Car</code>, and <code>Motorbike</code>.</p>\n<ul>\n<li>Implement a base class <b>Vehicle</b> with the following: <code>int registration number</code>, a data member <code>model</code> of type <code>string</code>, and <code>double price</code>. Implement a constructor to initialize the data members, a destructor, and a virtual member function <code>print()</code>.</li>\n<li>Implement derived class <b>Car</b> that inherits class Vehicle. The additional data member is <code>color</code> of type <code>string</code>. For class Car include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>Implement derived class <b>Motorbike</b> that inherits class Vehicle. The additional data member is <code>engineCapacity</code> of type <code>int</code>. For class Motorbike include a constructor, a destructor, and override the <code>print()</code> function.</li>\n<li>In <code>main()</code>: create two objects of class Car and one object of class Motorbike. Call the <code>print()</code> function. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Car(1001, \"Toyota Camry\", 210000, \"White\"), Car(1002, \"BMW X5\", 680000, \"Black\"), Motorbike(2001, \"Honda CBR\", 78000, 600).</p>\n<p><b>Checking mode:</b> the exact labels are flexible; all vehicle values below must be printed.",
       "inputEn": "No input. The fixed data is created in <code>main()</code>.",
       "outputEn": "Print the information of the three vehicles, separated by a line of 28 hyphens.",
       "score": 100
@@ -42,7 +57,7 @@
         "对象指针"
       ],
       "source": "Part 2 - 2",
-      "description": "\n<p>实现机票预订系统。</p>\n<ul>\n<li><b>Passenger</b>：护照号 <code>passportNumber</code>、姓名 <code>name</code>；构造函数、析构函数、setter/getter、<code>print()</code>。</li>\n<li><b>Flight</b>：航班号、目的地、票价，以及已登记乘客集合；构造函数、析构函数、<code>purchaseTicket(Passenger*)</code>、<code>print()</code>。</li>\n<li>Flight 只保存乘客指针，不拥有 Passenger 对象；main 负责 delete 乘客。</li>\n</ul>\n<p><b>固定数据：</b>Alice(E12345678)、Bob(E87654321)、Carol(E13572468)；航班 CA1234，北京，1250 RMB。三名乘客都购买机票。</p>\n",
+      "description": "\n<p>实现机票预订系统。</p>\n<ul>\n<li><b>Passenger</b>：护照号 <code>passportNumber</code>、姓名 <code>name</code>；构造函数、析构函数、setter/getter、<code>print()</code>。</li>\n<li><b>Flight</b>：航班号、目的地、票价，以及已登记乘客集合；构造函数、析构函数、<code>purchaseTicket(Passenger*)</code>、<code>print()</code>。</li>\n<li>Flight 只保存乘客指针，不拥有 Passenger 对象；main 负责 delete 乘客。</li>\n</ul>\n<p><b>固定数据：</b>Alice(E12345678)、Bob(E87654321)、Carol(E13572468)；航班 CA1234，北京，1250 RMB。三名乘客都购买机票。</p>\n<p><b>评测方式：</b>本题不强制固定标签文字；只要乘客、护照号、航班号、目的地和票价都正确输出即可。",
       "input": "无输入（main 中使用固定数据）。",
       "output": "先输出三行购票信息，再输出航班信息和乘客列表。",
       "starter": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\n// TODO: 实现 Passenger 和 Flight 类，并在 main 中使用题目给定的数据\n\nint main() {\n    // TODO: 按题目要求创建对象并输出\n    return 0;\n}\n",
@@ -52,10 +67,22 @@
           "name": "测试点 #1 · 固定数据",
           "stdin": "",
           "points": 100,
-          "expected": "Alice purchased a ticket for flight CA1234\nBob purchased a ticket for flight CA1234\nCarol purchased a ticket for flight CA1234\n\nFlight information\nFlight number: CA1234\nDestination: Beijing\nTicket price: 1250 RMB\nRegistered passengers:\nPassenger: Alice (passport: E12345678)\nPassenger: Bob (passport: E87654321)\nPassenger: Carol (passport: E13572468)\n"
+          "expected": "Alice purchased a ticket for flight CA1234\nBob purchased a ticket for flight CA1234\nCarol purchased a ticket for flight CA1234\n\nFlight information\nFlight number: CA1234\nDestination: Beijing\nTicket price: 1250 RMB\nRegistered passengers:\nPassenger: Alice (passport: E12345678)\nPassenger: Bob (passport: E87654321)\nPassenger: Carol (passport: E13572468)\n",
+          "mode": "tokens",
+          "tokens": [
+            "Alice",
+            "E12345678",
+            "Bob",
+            "E87654321",
+            "Carol",
+            "E13572468",
+            "CA1234",
+            "Beijing",
+            "1250"
+          ]
         }
       ],
-      "descriptionEn": "\n<p>Write a C++ program to implement an airline ticket reservation system using the following classes: class <b>Passenger</b> and class <b>Flight</b>.</p>\n<ul>\n<li>Class <b>Passenger</b> has a passport number and name. Implement a constructor, setters and getter methods for accessing passenger information, and a destructor.</li>\n<li>Class <b>Flight</b> has a flight number, destination, and ticket price. Implement a method for purchasing a ticket for a passenger. Implement a constructor, a destructor, and a method for displaying flight information and all registered passengers.</li>\n<li>In <code>main()</code>: create a few objects of class Passenger and one object of class Flight. Add several passengers to the flight. Call the <code>print()</code> function to show passengers on a flight and information about the flight. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Alice (E12345678), Bob (E87654321), Carol (E13572468); flight CA1234 to Beijing, ticket price 1250 RMB.</p>\n",
+      "descriptionEn": "\n<p>Write a C++ program to implement an airline ticket reservation system using the following classes: class <b>Passenger</b> and class <b>Flight</b>.</p>\n<ul>\n<li>Class <b>Passenger</b> has a passport number and name. Implement a constructor, setters and getter methods for accessing passenger information, and a destructor.</li>\n<li>Class <b>Flight</b> has a flight number, destination, and ticket price. Implement a method for purchasing a ticket for a passenger. Implement a constructor, a destructor, and a method for displaying flight information and all registered passengers.</li>\n<li>In <code>main()</code>: create a few objects of class Passenger and one object of class Flight. Add several passengers to the flight. Call the <code>print()</code> function to show passengers on a flight and information about the flight. Delete all objects.</li>\n</ul>\n<p><b>Fixed data used by the tests:</b> Alice (E12345678), Bob (E87654321), Carol (E13572468); flight CA1234 to Beijing, ticket price 1250 RMB.</p>\n<p><b>Checking mode:</b> the exact labels are flexible; all passenger and flight values below must be printed.",
       "inputEn": "No input. The fixed data is created in <code>main()</code>.",
       "outputEn": "Print the ticket purchases, then the flight information and all registered passengers.",
       "score": 100
