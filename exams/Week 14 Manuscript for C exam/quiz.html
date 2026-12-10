@@ -32,7 +32,7 @@
       <h1>OOP Theory Quiz</h1>
       <div class="review-title-cn">面向对象理论测验</div>
       <p>Choose the best answer for each question. The original exam questions are open-ended; this quiz is a quick self-check of the same concepts.</p>
-      <p class="review-title-en">英文题干 + 中文解析 · English questions + Chinese explanations</p>
+      <p class="review-title-en">英文题干 + 中英解析 · English questions + bilingual explanations</p>
     </section>
 
     <div id="quizList"></div>
@@ -60,6 +60,7 @@
           "There is no difference."
         ],
         answer: 0,
+        explainEn: "Procedural programming is function/step oriented; OOP is object oriented and combines data with behavior through encapsulation, inheritance, and polymorphism.",
         explain: "面向过程以函数/步骤为中心；OOP 以对象为中心，把数据和操作封装在一起，并支持封装、继承、多态。"
       },
       {
@@ -71,6 +72,7 @@
           "Converting a class into a function."
         ],
         answer: 0,
+        explainEn: "Abstraction exposes only the necessary interface and hides the implementation details.",
         explain: "抽象只暴露必要的接口，隐藏内部实现细节。"
       },
       {
@@ -82,6 +84,7 @@
           "Overloading the + operator."
         ],
         answer: 0,
+        explainEn: "Encapsulation bundles data and methods and controls access with private/protected/public.",
         explain: "封装把数据和操作放在类中，并通过访问控制保护数据。"
       },
       {
@@ -93,6 +96,7 @@
           "A pointer is converted to void*."
         ],
         answer: 0,
+        explainEn: "Inheritance lets a derived class acquire members of a base class and expresses an is-a relationship.",
         explain: "继承表示 is-a 关系，派生类获得基类成员并可扩展或重写。"
       },
       {
@@ -104,6 +108,7 @@
           "A program has only one object."
         ],
         answer: 0,
+        explainEn: "Polymorphism means the same interface can have different implementations; runtime polymorphism uses virtual functions.",
         explain: "多态是同一接口、不同实现；运行时多态依靠 virtual 函数。"
       },
       {
@@ -115,12 +120,14 @@
           "They are exactly the same thing."
         ],
         answer: 0,
+        explainEn: "A class is a blueprint/type; an object is an instance with its own state.",
         explain: "类是类型/蓝图；对象是具体的实例，拥有自己的数据。"
       },
       {
         q: "Which access specifier allows access only from the class itself and its friends?",
         options: ["private", "public", "protected", "global"],
         answer: 0,
+        explainEn: "private members are accessible only inside the class and its friends.",
         explain: "private 只允许本类成员和友元访问。"
       },
       {
@@ -132,6 +139,7 @@
           "private, public"
         ],
         answer: 0,
+        explainEn: "hour, minute, and second are data members; getHour, getMin, getSec, and print are member functions.",
         explain: "hour、minute、second 是数据成员；getHour 等是成员函数。"
       },
       {
@@ -143,12 +151,14 @@
           "Student cannot be instantiated."
         ],
         answer: 0,
+        explainEn: "The class needs a closing semicolon, and ID is private, so main cannot assign to it directly.",
         explain: "类定义末尾要写 };；private 的 ID 不能在 main 中直接赋值，应使用 setter。"
       },
       {
         q: "Which operator is overloaded by Point::operator+(Point P)?",
         options: ["binary +", "unary -", "operator==", "operator<<"],
         answer: 0,
+        explainEn: "The member function overloads the binary + operator.",
         explain: "operator+ 重载二元加法运算符。"
       },
       {
@@ -160,18 +170,21 @@
           "To make every member public."
         ],
         answer: 0,
+        explainEn: "It gives user-defined types natural syntax and improves readability.",
         explain: "运算符重载让自定义类型像内置类型一样使用，提高可读性。"
       },
       {
         q: "Which operator CANNOT be overloaded in C++?",
         options: [":: (scope resolution)", "+", "==", "[]"],
         answer: 0,
+        explainEn: "The scope-resolution operator :: cannot be overloaded.",
         explain: "::、.、.*、?:、sizeof 等不能重载。"
       },
       {
         q: "In class Car : Vehicle, what is Vehicle?",
         options: ["the base class", "the derived class", "a member object", "a namespace"],
         answer: 0,
+        explainEn: "Vehicle is the base class and Car is the derived class.",
         explain: "Vehicle 是基类，Car 是派生类。"
       },
       {
@@ -183,12 +196,14 @@
           "A function is declared static."
         ],
         answer: 0,
+        explainEn: "Overriding redefines a base virtual function in a derived class with a compatible signature; dispatch happens at runtime.",
         explain: "重写发生在派生类，要求基类函数是 virtual，签名兼容；运行时多态。"
       },
       {
         q: "What is the default inheritance type for class Car : Vehicle?",
         options: ["private inheritance", "public inheritance", "protected inheritance", "virtual inheritance"],
         answer: 0,
+        explainEn: "A class defaults to private inheritance when no access specifier is given.",
         explain: "class 的默认继承是 private；struct 的默认继承才是 public。"
       },
       {
@@ -200,6 +215,7 @@
           "The function returns a virtual type."
         ],
         answer: 0,
+        explainEn: "virtual enables runtime dispatch through a base pointer/reference.",
         explain: "virtual 支持运行时多态，通常通过 vtable 实现。"
       },
       {
@@ -211,6 +227,7 @@
           "It creates a new class."
         ],
         answer: 0,
+        explainEn: "override asks the compiler to verify that the function really overrides a base virtual function.",
         explain: "override 让编译器检查签名是否真的重写基类虚函数，避免隐藏/写错。"
       },
       {
@@ -222,6 +239,7 @@
           "They replace constructors and destructors."
         ],
         answer: 0,
+        explainEn: "new allocates and constructs an object; delete destroys it and frees the memory.",
         explain: "new/delete 管理堆上的动态对象；数组要用 new[]/delete[]。"
       },
       {
@@ -233,6 +251,7 @@
           "So the destructor returns a value."
         ],
         answer: 0,
+        explainEn: "A virtual destructor ensures the derived destructor is called when deleting through a base pointer.",
         explain: "通过基类指针 delete 派生类对象时，虚析构保证派生类析构函数被调用，避免资源泄漏。"
       },
       {
@@ -244,6 +263,7 @@
           "A class can have only one constructor."
         ],
         answer: 0,
+        explainEn: "A constructor has the class name, has no return type, and can be overloaded.",
         explain: "构造函数与类同名、无返回类型，可以重载（多个构造函数）。"
       }
     ];
@@ -271,7 +291,10 @@
                 <span>${opt}</span>
               </button>`).join('')}
           </div>
-          <div class="quiz-explain hidden" id="explain-${qi}"><b>解析：</b>${item.explain}</div>
+          <div class="quiz-explain hidden" id="explain-${qi}">
+            <div class="ans-en"><b>English:</b> ${item.explainEn}</div>
+            <b>中文解析：</b>${item.explain}
+          </div>
         </section>`).join('');
 
       list.querySelectorAll('.quiz-option').forEach((btn) => {

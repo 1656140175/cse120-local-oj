@@ -21,6 +21,19 @@ FILES = [
     ("Extra · Student encapsulation", "extra_student.cpp", "封装、private、setter/getter"),
 ]
 
+EN_SUMMARY = {
+    "task1_vehicle.cpp": "Inheritance and runtime polymorphism with Vehicle, Car, and Motorbike: virtual print/destructor, base-pointer array, and new/delete.",
+    "task2_airline.cpp": "Passenger/Flight reservation: Flight stores non-owning Passenger pointers; main deletes the passengers.",
+    "task3_hotel.cpp": "Room/Reservation: Reservation borrows an existing Room and computes nights × the current room price.",
+    "task4_library.cpp": "Book/Library: Library owns its books and deletes them in removeBook() and its destructor.",
+    "extra_clock.cpp": "Clock class: constructor, getters, and formatted HH:MM:SS output.",
+    "extra_point.cpp": "Point class: overload binary operator+ and print coordinates.",
+    "extra_login.cpp": "Login class: constructor, destructor, getters/setters, and print.",
+    "extra_fruit.cpp": "Fruit/Lemon/Apple inheritance with virtual print and Lemon operator+.",
+    "extra_dynamic.cpp": "Dynamic allocation with new, output, and delete.",
+    "extra_student.cpp": "Student encapsulation: private ID with public setID/getID.",
+}
+
 sections = []
 toc = []
 for i, (title, filename, tags) in enumerate(FILES, 1):
@@ -30,6 +43,7 @@ for i, (title, filename, tags) in enumerate(FILES, 1):
 <section class="review-section" id="code-{i}">
   <h2>{i:02d} · {escape(title)}</h2>
   <p style="color:var(--muted);margin-top:-6px;">{escape(tags)}</p>
+  <div class="ans-en"><b>English:</b> {escape(EN_SUMMARY[filename])}</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>{escape(filename)} · 点击折叠/展开</span></summary>
     <pre>{escape(code)}</pre>
@@ -70,7 +84,8 @@ html = f"""<!DOCTYPE html>
       <h1>标准代码参考</h1>
       <div class="review-title-cn">Standard Code Reference</div>
       <p>以下代码覆盖 Part 2 的四道编程题和六道额外练习，均带中文注释。建议先自己写，再对照参考；考试时注意类定义末尾的分号、private 访问、虚析构和对象所有权。</p>
-      <p class="review-title-en">参考代码 + 中文注释 · Reference solutions with Chinese comments</p>
+      <p>Reference solutions with Chinese comments; each section also includes a short English summary.</p>
+      <p class="review-title-en">参考代码 + 中英说明 · Reference solutions with bilingual notes</p>
       <div class="review-toc">{''.join(toc)}</div>
     </section>
     {''.join(sections)}

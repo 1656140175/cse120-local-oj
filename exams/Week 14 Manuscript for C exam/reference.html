@@ -32,13 +32,15 @@
       <h1>标准代码参考</h1>
       <div class="review-title-cn">Standard Code Reference</div>
       <p>以下代码覆盖 Part 2 的四道编程题和六道额外练习，均带中文注释。建议先自己写，再对照参考；考试时注意类定义末尾的分号、private 访问、虚析构和对象所有权。</p>
-      <p class="review-title-en">参考代码 + 中文注释 · Reference solutions with Chinese comments</p>
+      <p>Reference solutions with Chinese comments; each section also includes a short English summary.</p>
+      <p class="review-title-en">参考代码 + 中英说明 · Reference solutions with bilingual notes</p>
       <div class="review-toc"><a href="#code-1">01 · Task 1 · Vehicle / Car / Motorbike</a><a href="#code-2">02 · Task 2 · Passenger / Flight</a><a href="#code-3">03 · Task 3 · Room / Reservation</a><a href="#code-4">04 · Task 4 · Book / Library</a><a href="#code-5">05 · Extra · Clock</a><a href="#code-6">06 · Extra · Point operator+</a><a href="#code-7">07 · Extra · Login</a><a href="#code-8">08 · Extra · Fruit / Lemon / Apple</a><a href="#code-9">09 · Extra · new / delete</a><a href="#code-10">10 · Extra · Student encapsulation</a></div>
     </section>
     
 <section class="review-section" id="code-1">
   <h2>01 · Task 1 · Vehicle / Car / Motorbike</h2>
   <p style="color:var(--muted);margin-top:-6px;">继承、多态、virtual、override、虚析构、new/delete</p>
+  <div class="ans-en"><b>English:</b> Inheritance and runtime polymorphism with Vehicle, Car, and Motorbike: virtual print/destructor, base-pointer array, and new/delete.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>task1_vehicle.cpp · 点击折叠/展开</span></summary>
     <pre>// 第一题：Vehicle、Car、Motorbike 的继承与多态
@@ -134,6 +136,7 @@ int main() {
 <section class="review-section" id="code-2">
   <h2>02 · Task 2 · Passenger / Flight</h2>
   <p style="color:var(--muted);margin-top:-6px;">类设计、封装、getter/setter、对象指针、vector</p>
+  <div class="ans-en"><b>English:</b> Passenger/Flight reservation: Flight stores non-owning Passenger pointers; main deletes the passengers.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>task2_airline.cpp · 点击折叠/展开</span></summary>
     <pre>// 第二题：Passenger 与 Flight 机票预订系统
@@ -259,6 +262,7 @@ int main() {
 <section class="review-section" id="code-3">
   <h2>03 · Task 3 · Room / Reservation</h2>
   <p style="color:var(--muted);margin-top:-6px;">对象组合、引用已有对象、const 成员函数、动态内存</p>
+  <div class="ans-en"><b>English:</b> Room/Reservation: Reservation borrows an existing Room and computes nights × the current room price.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>task3_hotel.cpp · 点击折叠/展开</span></summary>
     <pre>// 第三题：Room 与 Reservation 酒店预订系统
@@ -379,6 +383,7 @@ int main() {
 <section class="review-section" id="code-4">
   <h2>04 · Task 4 · Book / Library</h2>
   <p style="color:var(--muted);margin-top:-6px;">所有权、vector、动态内存、输入输出</p>
+  <div class="ans-en"><b>English:</b> Book/Library: Library owns its books and deletes them in removeBook() and its destructor.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>task4_library.cpp · 点击折叠/展开</span></summary>
     <pre>// 第四题：Book 与 Library 图书馆管理系统
@@ -532,6 +537,7 @@ int main() {
 <section class="review-section" id="code-5">
   <h2>05 · Extra · Clock</h2>
   <p style="color:var(--muted);margin-top:-6px;">构造函数、getter、格式化输出</p>
+  <div class="ans-en"><b>English:</b> Clock class: constructor, getters, and formatted HH:MM:SS output.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_clock.cpp · 点击折叠/展开</span></summary>
     <pre>// 额外练习：Clock 类（封装、构造函数、getter、格式化输出）
@@ -576,6 +582,7 @@ int main() {
 <section class="review-section" id="code-6">
   <h2>06 · Extra · Point operator+</h2>
   <p style="color:var(--muted);margin-top:-6px;">运算符重载</p>
+  <div class="ans-en"><b>English:</b> Point class: overload binary operator+ and print coordinates.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_point.cpp · 点击折叠/展开</span></summary>
     <pre>// 额外练习：Point 类的 operator+ 重载
@@ -617,6 +624,7 @@ int main() {
 <section class="review-section" id="code-7">
   <h2>07 · Extra · Login</h2>
   <p style="color:var(--muted);margin-top:-6px;">构造函数、析构函数、getter/setter</p>
+  <div class="ans-en"><b>English:</b> Login class: constructor, destructor, getters/setters, and print.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_login.cpp · 点击折叠/展开</span></summary>
     <pre>// 额外练习：Login 类（构造函数、析构函数、getter/setter）
@@ -663,6 +671,7 @@ int main() {
 <section class="review-section" id="code-8">
   <h2>08 · Extra · Fruit / Lemon / Apple</h2>
   <p style="color:var(--muted);margin-top:-6px;">继承、虚函数、运算符重载</p>
+  <div class="ans-en"><b>English:</b> Fruit/Lemon/Apple inheritance with virtual print and Lemon operator+.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_fruit.cpp · 点击折叠/展开</span></summary>
     <pre>// 额外练习：Fruit / Lemon / Apple 继承与运算符重载
@@ -755,6 +764,7 @@ int main() {
 <section class="review-section" id="code-9">
   <h2>09 · Extra · new / delete</h2>
   <p style="color:var(--muted);margin-top:-6px;">动态内存</p>
+  <div class="ans-en"><b>English:</b> Dynamic allocation with new, output, and delete.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_dynamic.cpp · 点击折叠/展开</span></summary>
     <pre>// 额外练习：new / delete 动态分配一个整数
@@ -778,6 +788,7 @@ int main() {
 <section class="review-section" id="code-10">
   <h2>10 · Extra · Student encapsulation</h2>
   <p style="color:var(--muted);margin-top:-6px;">封装、private、setter/getter</p>
+  <div class="ans-en"><b>English:</b> Student encapsulation: private ID with public setID/getID.</div>
   <details open>
     <summary class="qa-q"><span class="qa-num">CODE</span><span>extra_student.cpp · 点击折叠/展开</span></summary>
     <pre>// 额外练习：修复 Student 类的封装错误
