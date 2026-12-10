@@ -159,7 +159,7 @@ private:
 };</pre></div><div class="qa-a">
 <div class="ans-en"><b>English:</b> Add a constructor that initializes both members, an empty destructor, getters for both members, and setters. The reference implementation below shows the complete class.</div>
 
-<b>中文参考实现：</b>
+<b>Reference implementation / 中文参考实现：</b>
 <pre>class Login {
 private:
     string username;
@@ -172,6 +172,7 @@ public:
     void setUsername(const string&amp; u) { username = u; }
     void setPassword(int p) { password = p; }
 };</pre>
+<p><b>中文：</b>构造函数初始化 username 和 password，析构函数为空，getter/setter 分别访问和修改两个成员。</p>
 </div>
 </details>
 <details class="qa" open="">
@@ -219,7 +220,7 @@ private:
 };</pre></div><div class="qa-a">
 <div class="ans-en"><b>English:</b> Implement a constructor that initializes <code>schoolID</code> and <code>name</code>, an empty destructor, getters, and setters. The reference implementation below shows the complete class.</div>
 
-<b>中文参考实现：</b>
+<b>Reference implementation / 中文参考实现：</b>
 <pre>class School {
 private:
     int schoolID;
@@ -232,6 +233,7 @@ public:
     void setSchoolID(int id) { schoolID = id; }
     void setName(const string&amp; n) { name = n; }
 };</pre>
+<p><b>中文：</b>构造函数初始化 schoolID 和 name，析构函数为空，getter/setter 用于访问和修改两个成员。</p>
 </div>
 </details>
 <details class="qa" open="">
@@ -258,7 +260,10 @@ public:
 <details class="qa" open="">
 <summary class="qa-q"><span class="qa-num">19</span><span>Draw the class hierarchy of the following classes: Employee, Engineer, Manager and Designer.</span><span class="qa-cn">中文：画出 Employee、Engineer、Manager、Designer 的类层次结构。</span></summary>
 <div class="qa-a">
-<div class="ans-en"><b>English:</b> A common hierarchy is: <code>Employee</code> is the base class; <code>Engineer</code>, <code>Manager</code>, and <code>Designer</code> publicly derive from <code>Employee</code>.</div>
+<div class="ans-en"><b>English:</b> A common hierarchy is: <code>Employee</code> is the base class; <code>Engineer</code>, <code>Manager</code>, and <code>Designer</code> publicly derive from <code>Employee</code>.
+<pre>          Employee
+         /   |    \
+   Engineer Manager Designer</pre></div>
 <b>中文：</b>通常 Employee 是基类，Engineer、Manager、Designer 都继承 Employee：
 <pre>          Employee
          /   |    \
@@ -273,9 +278,9 @@ private:
     string name;
     double price;
 };</pre></div><div class="qa-a">
-<div class="ans-en"><b>English:</b> Fruit is the base class with <code>name</code>, <code>price</code>, and a virtual <code>print()</code>. Lemon adds <code>weight</code> and an <code>operator+</code> that sums two weights. Apple adds <code>colour</code>. Both derive publicly and override <code>print()</code>.</div>
+<div class="ans-en"><b>English:</b> Fruit is the base class with <code>name</code>, <code>price</code>, and a virtual <code>print()</code>. Lemon adds <code>weight</code>, a destructor, access methods, and an <code>operator+</code> that sums two weights. Apple adds <code>colour</code>, a destructor, and access methods. Both derive publicly and override <code>print()</code>.</div>
 
-<b>中文参考实现（节选）：</b>
+<b>Reference implementation (excerpt) / 中文参考实现（节选）：</b>
 <pre>class Fruit {
 protected:
     string name;
@@ -306,7 +311,8 @@ public:
 
     string getColour() const { return colour; }
 };</pre>
-          完整可运行版本见 <a href="code/extra_fruit.cpp">code/extra_fruit.cpp</a>。
+<p><b>中文：</b>Fruit 是基类；Lemon 增加 weight、析构函数和访问方法，并重载 <code>operator+</code> 求两个柠檬重量之和；Apple 增加 colour、析构函数和访问方法。</p>
+          <p>完整可运行版本见 <a href="code/extra_fruit.cpp">code/extra_fruit.cpp</a>。</p>
         </div>
 </details>
 <details class="qa" open="">
@@ -319,7 +325,7 @@ public:
 <details class="qa" open="">
 <summary class="qa-q"><span class="qa-num">22</span><span>Write a C++ program that dynamically allocates memory for one integer, assigns 100, displays it, and releases it.</span><span class="qa-cn">中文：编写 C++ 程序：动态分配一个整数，赋值为 100，输出该值并释放内存。</span></summary>
 <div class="qa-a">
-<div class="ans-en"><b>English:</b>  See the complete program below.</div>
+<div class="ans-en"><b>English:</b> Use <code>new</code> to allocate an <code>int</code> initialized to 100, print its value, then release it with <code>delete</code>. The complete program is below.</div>
 
 <div class="qa-question-code"><div class="code-label">Reference program / 参考程序</div><pre>#include &lt;iostream&gt;
 using namespace std;
