@@ -135,14 +135,19 @@ int main () {
     s.ID = 1001;
     return 0;
 }</pre></div><div class="qa-a">
-<div class="ans-en"><b>English:</b> There are two errors: the class definition needs a semicolon (<code>};</code>), and <code>ID</code> is private, so <code>s.ID = 1001;</code> in <code>main()</code> is illegal. Provide a public setter (or friend access). The ID should also be initialized in a constructor.</div>
-
-<b>中文：</b>至少有两个错误：
-          <ol>
-<li>类定义末尾缺少分号：应该是 <code>};</code>。</li>
-<li><code>ID</code> 是 private，<code>main()</code> 不能直接 <code>s.ID = 1001;</code>；应提供 public 的 <code>setID()</code>，或使用 friend/改为 public（推荐 setter）。</li>
+<div class="ans-en"><b>English:</b> There are two errors:
+<ol>
+<li>The class definition must end with a semicolon: <code>};</code>.</li>
+<li><code>ID</code> is private, so <code>main()</code> cannot assign to it directly. Provide a public setter such as <code>setID()</code> (or use friend access).</li>
 </ol>
-          另外 <code>ID</code> 没有初始化，构造时应初始化它。
+Also, <code>ID</code> should be initialized in a constructor.</div>
+
+<b>中文：</b>有两个错误：
+<ol>
+<li>类定义末尾必须有分号：<code>};</code>。</li>
+<li><code>ID</code> 是 private，<code>main()</code> 不能直接给它赋值；应提供 public 的 <code>setID()</code>（或使用 friend/改为 public）。</li>
+</ol>
+另外，<code>ID</code> 应在构造函数中初始化。
         </div>
 </details>
 <details class="qa" open="">
