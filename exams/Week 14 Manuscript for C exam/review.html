@@ -137,17 +137,17 @@ int main () {
 }</pre></div><div class="qa-a">
 <div class="ans-en"><b>English:</b> There are two errors:
 <ol>
-<li>The class definition must end with a semicolon: <code>};</code>.</li>
-<li><code>ID</code> is private, so <code>main()</code> cannot assign to it directly. Provide a public setter such as <code>setID()</code> (or use friend access).</li>
+<li>The class definition must end with a semicolon after the closing brace.</li>
+<li>ID is private, so main cannot assign to it directly. Provide a public setter such as setID, or use friend access.</li>
 </ol>
-Also, <code>ID</code> should be initialized in a constructor.</div>
+Also, ID should be initialized in a constructor.</div>
 
 <b>中文：</b>有两个错误：
 <ol>
-<li>类定义末尾必须有分号：<code>};</code>。</li>
-<li><code>ID</code> 是 private，<code>main()</code> 不能直接给它赋值；应提供 public 的 <code>setID()</code>（或使用 friend/改为 public）。</li>
+<li>类定义末尾的右花括号后必须有分号。</li>
+<li>ID 是 private，main 不能直接给它赋值；应提供 public 的 setID，或使用 friend 访问。</li>
 </ol>
-另外，<code>ID</code> 应在构造函数中初始化。
+另外，ID 应在构造函数中初始化。
         </div>
 </details>
 <details class="qa" open="">
@@ -192,23 +192,23 @@ public:
         return Point { x + P.x, y + P.y };
     }
 };</pre></div><div class="qa-a">
-<div class="ans-en"><b>English:</b> The code overloads the binary <code>+</code> operator as a member function. It adds the coordinates of two <code>Point</code> objects and returns a new <code>Point</code>.</div>
+<div class="ans-en"><b>English:</b> The code overloads the binary plus operator as a member function. It adds the coordinates of two Point objects and returns a new Point.</div>
 
-<b>中文：</b>重载的是二元运算符 <code>+</code>（<code>operator+</code>），以成员函数形式实现；返回两个 Point 坐标相加后的新 Point。
+<b>中文：</b>代码重载的是二元加法运算符，以成员函数形式实现；它把两个 Point 的坐标相加并返回新的 Point。
         </div>
 </details>
 <details class="qa" open="">
 <summary class="qa-q"><span class="qa-num">13</span><span>Why do we use operator overloading in C++?</span><span class="qa-cn">中文：为什么在 C++ 中使用运算符重载？</span></summary>
 <div class="qa-a">
-<div class="ans-en"><b>English:</b> Operator overloading allows natural syntax such as <code>a + b</code> and <code>cout &lt;&lt; obj</code>. It improves readability and lets user-defined types behave like built-in types.</div>
-<b>中文：</b>让自定义类型支持自然的运算符语法（如 <code>a + b</code>、<code>cout &lt;&lt; obj</code>），提高可读性和一致性；使代码更直观，也便于复用。
+<div class="ans-en"><b>English:</b> Operator overloading allows natural syntax such as a + b and cout &lt;&lt; obj. It improves readability and lets user-defined types behave like built-in types.</div>
+<b>中文：</b>运算符重载允许使用 a + b、cout &lt;&lt; obj 这样的自然写法，提高可读性，让自定义类型像内置类型一样使用。
         </div>
 </details>
 <details class="qa" open="">
 <summary class="qa-q"><span class="qa-num">14</span><span>Which operators can be overloaded in C++?</span><span class="qa-cn">中文：C++ 中哪些运算符可以重载？</span></summary>
 <div class="qa-a">
-<div class="ans-en"><b>English:</b> Most C++ operators can be overloaded. You cannot overload <code>.</code>, <code>.*</code>, <code>::</code>, <code>?:</code>, <code>sizeof</code>, <code>typeid</code>, <code>alignof</code>, or <code>noexcept</code>. Precedence, associativity, and the number of operands cannot be changed.</div>
-<b>中文：</b>大多数 C++ 运算符都可以重载，例如算术、比较、赋值、下标、函数调用、输入输出等。不能重载的包括：<code>.</code>（成员访问）、<code>.*</code>（成员指针访问）、<code>::</code>（作用域解析）、<code>?:</code>（三目）、<code>sizeof</code>、<code>typeid</code>、<code>alignof</code>、<code>noexcept</code> 等；也不能改变运算符的优先级、结合性和操作数个数。
+<div class="ans-en"><b>English:</b> Most C++ operators can be overloaded. The operators that cannot be overloaded are: dot (.), pointer-to-member (.*), scope resolution (::), ternary (?:), sizeof, typeid, alignof, and noexcept. Precedence, associativity, and the number of operands cannot be changed.</div>
+<b>中文：</b>大多数 C++ 运算符都可以重载，例如算术、比较、赋值、下标、函数调用、输入输出等。不能重载的运算符包括：点号（.）、成员指针访问（.*）、作用域解析（::）、三目运算符（?:）、sizeof、typeid、alignof 和 noexcept；也不能改变运算符的优先级、结合性和操作数个数。
         </div>
 </details>
 <details class="qa" open="">
