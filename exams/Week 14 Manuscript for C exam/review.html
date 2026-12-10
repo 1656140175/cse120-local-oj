@@ -55,7 +55,7 @@
       <h2>Part 1 · Theoretical questions <span class="h2-cn">理论题</span></h2>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">01</span><span>What is the main difference between procedural programming and OOP?</span></summary>
+        <summary class="qa-q"><span class="qa-num">01</span><span>What is the main difference between procedural programming and OOP?</span><span class="qa-cn">中文：面向过程编程与面向对象编程（OOP）的主要区别是什么？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Procedural programming organizes a program as a sequence of functions and actions, with data and operations kept separate. OOP organizes it around objects that combine data and behavior, using encapsulation, inheritance, and polymorphism. OOP improves modularity, reuse, and maintainability.</div>
           
@@ -64,7 +64,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">02</span><span>What is abstraction in OOP?</span></summary>
+        <summary class="qa-q"><span class="qa-num">02</span><span>What is abstraction in OOP?</span><span class="qa-cn">中文：OOP 中的抽象是什么？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Abstraction hides complex implementation details and exposes only the essential interface or behavior. For example, a class exposes <code>print()</code> and <code>getPrice()</code> while keeping its internal storage private.</div>
           
@@ -73,7 +73,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">03</span><span>What is encapsulation?</span></summary>
+        <summary class="qa-q"><span class="qa-num">03</span><span>What is encapsulation?</span><span class="qa-cn">中文：什么是封装？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Encapsulation bundles data and methods in one class and controls access with <code>private</code>, <code>protected</code>, and <code>public</code>. Data is usually private and accessed through public getters/setters, which protects invariants.</div>
           
@@ -82,7 +82,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">04</span><span>What is inheritance?</span></summary>
+        <summary class="qa-q"><span class="qa-num">04</span><span>What is inheritance?</span><span class="qa-cn">中文：什么是继承？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Inheritance lets a derived class acquire the members of a base class, expressing an <b>is-a</b> relationship. It supports code reuse and lets the derived class extend or override behavior.</div>
           
@@ -91,7 +91,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">05</span><span>What is polymorphism?</span></summary>
+        <summary class="qa-q"><span class="qa-num">05</span><span>What is polymorphism?</span><span class="qa-cn">中文：什么是多态？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Polymorphism means one interface with different implementations. Compile-time polymorphism includes function/operator overloading; runtime polymorphism uses <code>virtual</code> functions and base-class pointers/references to call derived overrides.</div>
           
@@ -100,7 +100,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">06</span><span>What is the difference between a class and an object in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">06</span><span>What is the difference between a class and an object in C++?</span><span class="qa-cn">中文：C++ 中类和对象的区别是什么？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> A class is a blueprint or type that defines data members and member functions. An object is a concrete instance of that class with its own state and memory.</div>
           
@@ -109,7 +109,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">07</span><span>What is the difference between private, protected and public access specifiers in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">07</span><span>What is the difference between private, protected and public access specifiers in C++?</span><span class="qa-cn">中文：C++ 中 private、protected、public 访问说明符的区别是什么？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> <code>private</code>: accessible only inside the class and its friends. <code>protected</code>: accessible inside the class and derived classes. <code>public</code>: accessible from any code. Inheritance can further restrict access.</div>
           
@@ -122,7 +122,7 @@
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">08</span><span>Identify the class members and methods from the following class:</span></summary>
+        <summary class="qa-q"><span class="qa-num">08</span><span>Identify the class members and methods from the following class:</span><span class="qa-cn">中文：指出下面类中的成员变量和成员函数。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Data members: <code>hour</code>, <code>minute</code>, <code>second</code> (all private). Methods: the constructor <code>Clock</code>, <code>getHour()</code>, <code>getMin()</code>, <code>getSec()</code>, and <code>print()</code> (all public).</div>
           
@@ -143,7 +143,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">09</span><span>Find the error in the following code:</span></summary>
+        <summary class="qa-q"><span class="qa-num">09</span><span>Find the error in the following code:</span><span class="qa-cn">中文：找出下面代码中的错误。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> There are two errors: the class definition needs a semicolon (<code>};</code>), and <code>ID</code> is private, so <code>s.ID = 1001;</code> in <code>main()</code> is illegal. Provide a public setter (or friend access). The ID should also be initialized in a constructor.</div>
           
@@ -166,7 +166,7 @@ int main () {
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">10</span><span>The following class is provided: Login. Implement constructor, destructor and access methods.</span></summary>
+        <summary class="qa-q"><span class="qa-num">10</span><span>The following class is provided: Login. Implement constructor, destructor and access methods.</span><span class="qa-cn">中文：给出 Login 类；实现构造函数、析构函数和访问方法。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Add a constructor that initializes both members, an empty destructor, getters for both members, and setters. The reference implementation below shows the complete class.</div>
           
@@ -192,7 +192,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">11</span><span>What is operator overloading in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">11</span><span>What is operator overloading in C++?</span><span class="qa-cn">中文：C++ 中什么是运算符重载？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Operator overloading gives an existing C++ operator a new meaning for a user-defined type, for example <code>Point::operator+</code>.</div>
           
@@ -201,7 +201,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">12</span><span>Identify the operator being overloaded:</span></summary>
+        <summary class="qa-q"><span class="qa-num">12</span><span>Identify the operator being overloaded:</span><span class="qa-cn">中文：指出下面代码正在重载的运算符。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> The code overloads the binary <code>+</code> operator as a member function. It adds the coordinates of two <code>Point</code> objects and returns a new <code>Point</code>.</div>
           
@@ -218,7 +218,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">13</span><span>Why do we use operator overloading in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">13</span><span>Why do we use operator overloading in C++?</span><span class="qa-cn">中文：为什么在 C++ 中使用运算符重载？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Operator overloading allows natural syntax such as <code>a + b</code> and <code>cout &lt;&lt; obj</code>. It improves readability and lets user-defined types behave like built-in types.</div>
           
@@ -227,7 +227,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">14</span><span>Which operators can be overloaded in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">14</span><span>Which operators can be overloaded in C++?</span><span class="qa-cn">中文：C++ 中哪些运算符可以重载？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Most C++ operators can be overloaded. You cannot overload <code>.</code>, <code>.*</code>, <code>::</code>, <code>?:</code>, <code>sizeof</code>, <code>typeid</code>, <code>alignof</code>, or <code>noexcept</code>. Precedence, associativity, and the number of operands cannot be changed.</div>
           
@@ -236,7 +236,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">15</span><span>The following class is provided: School. Implement constructor, destructor and access methods.</span></summary>
+        <summary class="qa-q"><span class="qa-num">15</span><span>The following class is provided: School. Implement constructor, destructor and access methods.</span><span class="qa-cn">中文：给出 School 类；实现构造函数、析构函数和访问方法。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Implement a constructor that initializes <code>schoolID</code> and <code>name</code>, an empty destructor, getters, and setters. The reference implementation below shows the complete class.</div>
           
@@ -262,7 +262,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">16</span><span>Why do we use inheritance in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">16</span><span>Why do we use inheritance in C++?</span><span class="qa-cn">中文：为什么在 C++ 中使用继承？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Inheritance reuses common code, models an <b>is-a</b> relationship, lets a derived class extend or override behavior, and enables runtime polymorphism through virtual functions.</div>
           
@@ -271,7 +271,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">17</span><span>What is function overriding?</span></summary>
+        <summary class="qa-q"><span class="qa-num">17</span><span>What is function overriding?</span><span class="qa-cn">中文：什么是函数重写（function overriding）？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Function overriding redefines a base-class virtual function in a derived class with a compatible signature. A call through a base pointer/reference is dispatched to the derived version at runtime; <code>override</code> asks the compiler to check it.</div>
           
@@ -280,7 +280,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">18</span><span>What is the base class and what is derived class?</span></summary>
+        <summary class="qa-q"><span class="qa-num">18</span><span>What is the base class and what is derived class?</span><span class="qa-cn">中文：什么是基类？什么是派生类？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> The base class is the parent class that is inherited from. The derived class is the child class that inherits from the base and can add or override members.</div>
           
@@ -289,7 +289,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">19</span><span>Draw the class hierarchy of the following classes: Employee, Engineer, Manager and Designer.</span></summary>
+        <summary class="qa-q"><span class="qa-num">19</span><span>Draw the class hierarchy of the following classes: Employee, Engineer, Manager and Designer.</span><span class="qa-cn">中文：画出 Employee、Engineer、Manager、Designer 的类层次结构。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> A common hierarchy is: <code>Employee</code> is the base class; <code>Engineer</code>, <code>Manager</code>, and <code>Designer</code> publicly derive from <code>Employee</code>.</div>
           
@@ -302,7 +302,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">20</span><span>Fruit / Lemon / Apple: implement derived classes and operator +.</span></summary>
+        <summary class="qa-q"><span class="qa-num">20</span><span>Fruit / Lemon / Apple: implement derived classes and operator +.</span><span class="qa-cn">中文：给出 Fruit 类；实现 Lemon、Apple 派生类以及 operator+。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> Fruit is the base class with <code>name</code>, <code>price</code>, and a virtual <code>print()</code>. Lemon adds <code>weight</code> and an <code>operator+</code> that sums two weights. Apple adds <code>colour</code>. Both derive publicly and override <code>print()</code>.</div>
           
@@ -343,7 +343,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">21</span><span>What is the purpose of the new and the delete operators in C++?</span></summary>
+        <summary class="qa-q"><span class="qa-num">21</span><span>What is the purpose of the new and the delete operators in C++?</span><span class="qa-cn">中文：C++ 中 new 和 delete 运算符的作用是什么？</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> <code>new</code> allocates memory on the heap and calls a constructor, returning a pointer. <code>delete</code> calls the destructor and releases the memory. Use <code>new[]</code>/<code>delete[]</code> for arrays; always pair them to avoid leaks and double frees.</div>
           
@@ -352,7 +352,7 @@ public:
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">22</span><span>Write a C++ program that dynamically allocates memory for one integer, assigns 100, displays it, and releases it.</span></summary>
+        <summary class="qa-q"><span class="qa-num">22</span><span>Write a C++ program that dynamically allocates memory for one integer, assigns 100, displays it, and releases it.</span><span class="qa-cn">中文：编写 C++ 程序：动态分配一个整数，赋值为 100，输出该值并释放内存。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> <pre>int* p = new int(100);
 cout &lt;&lt; *p &lt;&lt; endl;
@@ -373,7 +373,7 @@ int main() {
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">23</span><span>Identify the inheritance type used in the following code:</span></summary>
+        <summary class="qa-q"><span class="qa-num">23</span><span>Identify the inheritance type used in the following code:</span><span class="qa-cn">中文：指出下面代码使用的继承类型。</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> The inheritance is <b>private inheritance</b> because a <code>class</code> defaults to private inheritance when no access specifier is written.</div>
           
@@ -386,7 +386,7 @@ class Car: Vehicle {
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">24</span><span>What does the key word virtual mean in the following declaration? virtual void draw ();</span></summary>
+        <summary class="qa-q"><span class="qa-num">24</span><span>What does the key word virtual mean in the following declaration? virtual void draw ();</span><span class="qa-cn">中文：下面声明中的 virtual 关键字是什么意思？ virtual void draw ();</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> <code>virtual</code> makes <code>draw()</code> a virtual function, which enables runtime polymorphism. A derived override is selected through a base pointer/reference (usually using a vtable).</div>
           
@@ -395,7 +395,7 @@ class Car: Vehicle {
       </details>
 
       <details class="qa" open>
-        <summary class="qa-q"><span class="qa-num">25</span><span>What is the purpose of the following declaration? void print () override;</span></summary>
+        <summary class="qa-q"><span class="qa-num">25</span><span>What is the purpose of the following declaration? void print () override;</span><span class="qa-cn">中文：下面声明的作用是什么？ void print () override;</span></summary>
         <div class="qa-a">
           <div class="ans-en"><b>English:</b> <code>override</code> tells the compiler that <code>print()</code> is intended to override a base-class virtual function. It checks the signature and prevents accidentally hiding a base function.</div>
           
@@ -415,6 +415,7 @@ class Car: Vehicle {
         <div class="qa-q"><span class="qa-num">01</span><span>Vehicle, Car and Motorbike — inheritance and polymorphism</span></div>
         <div class="qa-a">
           <p><b>Original task:</b> Implement a base class Vehicle with <code>int registration number</code>, <code>string model</code>, and <code>double price</code>; constructor, destructor, and <code>virtual print()</code>. Implement Car (additional <code>string color</code>) and Motorbike (additional <code>int engineCapacity</code>), both publicly inheriting Vehicle, with constructor, destructor, and overridden <code>print()</code>. In <code>main()</code>, create two Car objects and one Motorbike object, call <code>print()</code>, and delete all objects.</p>
+          <p><b>中文题目：</b>用 <code>Vehicle</code>、<code>Car</code>、<code>Motorbike</code> 实现继承与多态：Vehicle 包含编号、型号、价格，构造函数、析构函数和虚函数 <code>print()</code>；Car 增加颜色，Motorbike 增加排量；在 main 中创建两辆 Car 和一辆 Motorbike，调用 <code>print()</code>，最后删除所有对象。</p>
           <p><b>English key points:</b> make the base destructor <code>virtual</code>; store derived objects through a <code>Vehicle*</code> array; mark <code>print()</code> with <code>override</code>; finally delete through the base pointers.</p>
           <p><b>中文要点：</b>基类析构函数要加 <code>virtual</code>；用 <code>Vehicle*</code> 数组保存派生类对象；<code>print()</code> 用 <code>override</code>；最后通过基类指针 <code>delete</code>。</p>
           <p><a href="code/task1_vehicle.cpp">查看完整参考代码 →</a></p>
@@ -425,6 +426,7 @@ class Car: Vehicle {
         <div class="qa-q"><span class="qa-num">02</span><span>Passenger and Flight — airline reservation</span></div>
         <div class="qa-a">
           <p><b>Original task:</b> Passenger has a passport number and name; constructor, setters/getters, destructor. Flight has a flight number, destination, ticket price; method for purchasing a ticket, constructor, destructor, method for displaying flight information and all registered passengers. In <code>main()</code>, create passengers and one Flight, add passengers, call <code>print()</code>, delete all objects.</p>
+          <p><b>中文题目：</b>实现航空订票系统：Passenger 包含护照号和姓名，提供构造函数、setter/getter 和析构函数；Flight 包含航班号、目的地、票价，提供购票方法、构造函数、析构函数以及显示航班和所有乘客的方法；在 main 中创建乘客和航班，添加乘客，调用 <code>print()</code>，最后删除所有对象。</p>
           <p><b>English key points:</b> Flight stores non-owning <code>Passenger*</code> pointers; <code>main()</code> deletes the passengers. Flight's <code>print()</code> walks the passenger list.</p>
           <p><b>中文要点：</b>Flight 只保存 <code>Passenger*</code>，不拥有 Passenger；main 负责 delete 乘客。Flight 的 <code>print()</code> 遍历乘客列表。</p>
           <p><a href="code/task2_airline.cpp">查看完整参考代码 →</a></p>
@@ -435,6 +437,7 @@ class Car: Vehicle {
         <div class="qa-q"><span class="qa-num">03</span><span>Room and Reservation — hotel reservation</span></div>
         <div class="qa-a">
           <p><b>Original task:</b> Room has room number and price per night; display <code>Room 808 - 888 RMB</code>. Reservation refers to an existing Room object and contains nights; calculate total as nights × current room price; display <code>room_ number_of_nights - total_price RMB</code>. Reservation does not create or destroy the Room. In <code>main()</code>, create rooms and one Reservation, display total, change price and nights, print again, delete all objects.</p>
+          <p><b>中文题目：</b>实现酒店预订系统：Room 包含房间号和每晚价格，可以修改价格，并按 <code>Room 808 - 888 RMB</code> 显示；Reservation 引用已有 Room，保存晚数并可修改，计算总价并按 <code>房间号 晚数 - 总价 RMB</code> 显示，不创建也不销毁 Room；在 main 中创建房间和预订，显示总价，修改价格和晚数，再显示，最后删除所有对象。</p>
           <p><b>English key points:</b> Reservation points to an existing <code>Room</code> with <code>Room*</code>; do not <code>delete room</code> in its destructor; <code>calculateTotal()</code> reads the current room price.</p>
           <p><b>中文要点：</b>Reservation 用 <code>Room*</code> 指向已有房间；析构函数不要 <code>delete room</code>；<code>calculateTotal()</code> 每次读取当前房价。</p>
           <p><a href="code/task3_hotel.cpp">查看完整参考代码 →</a></p>
@@ -445,6 +448,7 @@ class Car: Vehicle {
         <div class="qa-q"><span class="qa-num">04</span><span>Book and Library — library management</span></div>
         <div class="qa-a">
           <p><b>Original task:</b> Book has ID, title, publication year, available copies; copies cannot be negative; display <code>Name_of_the_book: year (available: 5)</code>. Library has name, address, contact number, collection of books; constructor, destructor, <code>print()</code>, add/remove books. In <code>main()</code>, create books and one Library, add books, ask the user which books to remove, remove them, print the current collection, delete all objects.</p>
+          <p><b>中文题目：</b>实现图书馆管理系统：Book 包含 ID、书名、出版年份和可借数量，可借数量不能为负，按 <code>书名: 年份 (available: 5)</code> 显示；Library 包含名称、地址、联系电话和藏书集合，提供构造函数、析构函数、<code>print()</code> 以及添加/删除图书的方法；在 main 中创建图书和图书馆，添加图书，询问要删除的书号，删除后显示当前藏书，最后删除所有对象。</p>
           <p><b>English key points:</b> Library owns the books added to it; its destructor and <code>removeBook()</code> delete them. <code>main()</code> must not delete books after adding them, to avoid a double free.</p>
           <p><b>中文要点：</b>Library 拥有加入的 Book，析构函数和 <code>removeBook()</code> 负责 delete；main 不要再 delete 已加入的书，避免重复释放。</p>
           <p><a href="code/task4_library.cpp">查看完整参考代码 →</a></p>

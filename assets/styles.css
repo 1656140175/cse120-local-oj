@@ -1115,10 +1115,22 @@ body.resizing-console {
 
 .qa-q {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   color: var(--text);
   font-weight: 600;
   line-height: 1.6;
+}
+
+.qa-cn {
+  display: block;
+  flex: 0 0 100%;
+  padding-left: 34px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
 }
 
 .qa-num {
@@ -1200,6 +1212,14 @@ body.resizing-console {
   font-weight: 600;
   line-height: 1.7;
   margin-bottom: 14px;
+}
+
+.quiz-q-cn {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+  margin: -9px 0 12px;
 }
 
 .quiz-options {

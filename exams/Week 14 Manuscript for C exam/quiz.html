@@ -52,6 +52,7 @@
   <script>
     const RAW_QUESTIONS = [
       {
+        qCn: "面向过程编程和 OOP 的主要区别是什么？",
         q: "What is the main difference between procedural programming and OOP?",
         options: [
           "Procedural programming uses functions; OOP organizes data and behavior into objects.",
@@ -64,6 +65,7 @@
         explain: "面向过程以函数/步骤为中心；OOP 以对象为中心，把数据和操作封装在一起，并支持封装、继承、多态。"
       },
       {
+        qCn: "OOP 中的抽象是什么？",
         q: "What is abstraction in OOP?",
         options: [
           "Hiding implementation details and exposing essential behavior.",
@@ -76,6 +78,7 @@
         explain: "抽象只暴露必要的接口，隐藏内部实现细节。"
       },
       {
+        qCn: "什么是封装？",
         q: "What is encapsulation?",
         options: [
           "Bundling data and methods, and controlling access with private/protected/public.",
@@ -88,6 +91,7 @@
         explain: "封装把数据和操作放在类中，并通过访问控制保护数据。"
       },
       {
+        qCn: "什么是继承？",
         q: "What is inheritance?",
         options: [
           "A derived class acquires members of a base class.",
@@ -100,6 +104,7 @@
         explain: "继承表示 is-a 关系，派生类获得基类成员并可扩展或重写。"
       },
       {
+        qCn: "什么是多态？",
         q: "What is polymorphism?",
         options: [
           "The same interface can have different implementations.",
@@ -112,6 +117,7 @@
         explain: "多态是同一接口、不同实现；运行时多态依靠 virtual 函数。"
       },
       {
+        qCn: "类和对象的区别是什么？",
         q: "What is the difference between a class and an object?",
         options: [
           "A class is a blueprint; an object is an instance of that class.",
@@ -124,6 +130,7 @@
         explain: "类是类型/蓝图；对象是具体的实例，拥有自己的数据。"
       },
       {
+        qCn: "哪个访问说明符只允许本类及其友元访问？",
         q: "Which access specifier allows access only from the class itself and its friends?",
         options: ["private", "public", "protected", "global"],
         answer: 0,
@@ -131,6 +138,7 @@
         explain: "private 只允许本类成员和友元访问。"
       },
       {
+        qCn: "Clock 类中哪些是数据成员？",
         q: "In the Clock class, which of the following are data members?",
         options: [
           "hour, minute, second",
@@ -143,6 +151,7 @@
         explain: "hour、minute、second 是数据成员；getHour 等是成员函数。"
       },
       {
+        qCn: "下面代码的错误是什么？",
         q: "What is the error in this code? class Student { private: int ID; } ... s.ID = 1001;",
         options: [
           "The class definition needs a semicolon, and ID is private so main cannot access it directly.",
@@ -155,6 +164,7 @@
         explain: "类定义末尾要写 };；private 的 ID 不能在 main 中直接赋值，应使用 setter。"
       },
       {
+        qCn: "Point::operator+(Point P) 重载了哪个运算符？",
         q: "Which operator is overloaded by Point::operator+(Point P)?",
         options: ["binary +", "unary -", "operator==", "operator<<"],
         answer: 0,
@@ -162,6 +172,7 @@
         explain: "operator+ 重载二元加法运算符。"
       },
       {
+        qCn: "为什么使用运算符重载？",
         q: "Why do we use operator overloading?",
         options: [
           "To make user-defined types support natural operator syntax and improve readability.",
@@ -174,6 +185,7 @@
         explain: "运算符重载让自定义类型像内置类型一样使用，提高可读性。"
       },
       {
+        qCn: "C++ 中哪个运算符不能重载？",
         q: "Which operator CANNOT be overloaded in C++?",
         options: [":: (scope resolution)", "+", "==", "[]"],
         answer: 0,
@@ -181,6 +193,7 @@
         explain: "::、.、.*、?:、sizeof 等不能重载。"
       },
       {
+        qCn: "在 class Car : Vehicle 中，Vehicle 是什么？",
         q: "In class Car : Vehicle, what is Vehicle?",
         options: ["the base class", "the derived class", "a member object", "a namespace"],
         answer: 0,
@@ -188,6 +201,7 @@
         explain: "Vehicle 是基类，Car 是派生类。"
       },
       {
+        qCn: "什么是函数重写？",
         q: "What is function overriding?",
         options: [
           "A derived class redefines a virtual function of the base class with a compatible signature.",
@@ -200,6 +214,7 @@
         explain: "重写发生在派生类，要求基类函数是 virtual，签名兼容；运行时多态。"
       },
       {
+        qCn: "class Car : Vehicle 的默认继承类型是什么？",
         q: "What is the default inheritance type for class Car : Vehicle?",
         options: ["private inheritance", "public inheritance", "protected inheritance", "virtual inheritance"],
         answer: 0,
@@ -207,6 +222,7 @@
         explain: "class 的默认继承是 private；struct 的默认继承才是 public。"
       },
       {
+        qCn: "virtual void draw(); 中的 virtual 是什么意思？",
         q: "What does the virtual keyword mean in virtual void draw();?",
         options: [
           "The function can be overridden and dispatched at runtime through a base pointer/reference.",
@@ -219,6 +235,7 @@
         explain: "virtual 支持运行时多态，通常通过 vtable 实现。"
       },
       {
+        qCn: "override 关键字的作用是什么？",
         q: "What is the purpose of the override keyword?",
         options: [
           "It asks the compiler to check that the function really overrides a base virtual function.",
@@ -231,6 +248,7 @@
         explain: "override 让编译器检查签名是否真的重写基类虚函数，避免隐藏/写错。"
       },
       {
+        qCn: "new 和 delete 的作用是什么？",
         q: "What is the purpose of new and delete?",
         options: [
           "new dynamically allocates an object and calls its constructor; delete calls the destructor and frees memory.",
@@ -243,6 +261,7 @@
         explain: "new/delete 管理堆上的动态对象；数组要用 new[]/delete[]。"
       },
       {
+        qCn: "为什么基类析构函数通常要声明为 virtual？",
         q: "Why should a base class destructor often be virtual?",
         options: [
           "So deleting a derived object through a base pointer calls the derived destructor.",
@@ -255,6 +274,7 @@
         explain: "通过基类指针 delete 派生类对象时，虚析构保证派生类析构函数被调用，避免资源泄漏。"
       },
       {
+        qCn: "关于构造函数，哪一个是正确的？",
         q: "Which statement about constructors is correct?",
         options: [
           "A constructor has the same name as the class and no return type.",
@@ -284,6 +304,7 @@
       list.innerHTML = QUESTIONS.map((item, qi) => `
         <section class="quiz-card" data-q="${qi}">
           <div class="quiz-q">${qi + 1}. ${item.q}</div>
+          <div class="quiz-q-cn">${item.qCn}</div>
           <div class="quiz-options">
             ${item.options.map((opt, oi) => `
               <button class="quiz-option ${state.answers[qi] === oi ? 'selected' : ''}" data-q="${qi}" data-o="${oi}">
