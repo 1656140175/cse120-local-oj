@@ -26,13 +26,13 @@ const CONFIG = (() => {
 
 const EXAM_DIR = path.join(ROOT, 'exams', String(CONFIG.activeExam || ''));
 
-const PROBLEMS = (() => {
+function readProblems() {
   try {
     return JSON.parse(fs.readFileSync(path.join(EXAM_DIR, 'problems.json'), 'utf8')).problems || [];
   } catch (_) {
     return [];
   }
-})();
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -259,7 +259,7 @@ async function evaluate({ code, stdin, taskId, language }) {
 }
 
 async function judge({ code, taskId, language }) {
-  const problem = PROBLEMS.find((p) => p.id === taskId);
+  const problem = readProblems().find((p) => p.id === taskId);
   if (!problem) {
     return { ok: false, stage: 'input', message: '找不到对应的题目。' };
   }
@@ -428,7 +428,7 @@ const server = http.createServer(async (req, res) => {
       quiz: examBase + 'quiz.html',
       calc: examBase + 'calc.html',
       reference: examBase + 'reference.html',
-      problems: PROBLEMS
+      problems: readProblems()
     });
     return;
   }
