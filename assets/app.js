@@ -98,6 +98,10 @@
       .replace(/"/g, '&quot;');
   }
 
+  function stripInlineCode(html) {
+    return String(html == null ? '' : html).replace(/<\/?code\b[^>]*>/gi, '');
+  }
+
   function truncate(text, max = 1600) {
     const s = String(text == null ? '' : text);
     return s.length > max ? s.slice(0, max) + '\n…（已截断）' : s;
@@ -198,13 +202,13 @@
   }
 
   function renderStatement(problem) {
-    els.statementDescEn.innerHTML = `${problem.descriptionEn || problem.description || ''}`;
-    els.statementDesc.innerHTML = `${problem.description || ''}`;
+    els.statementDescEn.innerHTML = stripInlineCode(problem.descriptionEn || problem.description || '');
+    els.statementDesc.innerHTML = stripInlineCode(problem.description || '');
     els.statementIO.innerHTML = `
-      <div class="io-block"><b>INPUT (EN)</b><div>${problem.inputEn || problem.input || 'No input.'}</div></div>
-      <div class="io-block"><b>OUTPUT (EN)</b><div>${problem.outputEn || problem.output || 'See the required format.'}</div></div>
-      <div class="io-block"><b>输入（中文）</b><div>${problem.input || '无'}</div></div>
-      <div class="io-block"><b>输出（中文）</b><div>${problem.output || '按题目要求输出'}</div></div>
+      <div class="io-block"><b>INPUT (EN)</b><div>${stripInlineCode(problem.inputEn || problem.input || 'No input.')}</div></div>
+      <div class="io-block"><b>OUTPUT (EN)</b><div>${stripInlineCode(problem.outputEn || problem.output || 'See the required format.')}</div></div>
+      <div class="io-block"><b>输入（中文）</b><div>${stripInlineCode(problem.input || '无')}</div></div>
+      <div class="io-block"><b>输出（中文）</b><div>${stripInlineCode(problem.output || '按题目要求输出')}</div></div>
       <div class="io-block"><b>提示</b><div>提交后会用多组测试数据自动评测；评测逐行比较，输出行末空格和文末空行会被忽略，其他字符（包括标签、大小写和空格）需与样例输出一致。</div></div>`;
     const tests = (problem.tests || []).slice(0, 1);
     els.statementSamples.innerHTML = tests.map((t, i) => `
